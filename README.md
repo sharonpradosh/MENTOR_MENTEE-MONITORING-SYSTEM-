@@ -12,5 +12,5 @@ Sharon Pradosh = sharon\_23b054cs@gecwyd.ac.in
 
 
 
-Guide:tomsypaul@gecwyd.ac.in
+Guide:riji@gecwyd.ac.in
 
