@@ -1,0 +1,148 @@
+LEVEL 0
+
+    flowchart LR
+        %% External Entities
+        Mentor["Mentor (Staff Advisor)"]
+        Mentee["Mentee (Student)"]
+        Psychologist["Psychologist"]
+        Admin["Admin"]
+    
+        %% Main Process
+        MMS(("Process 0\nCampus Mentoring Management System"))
+    
+        %% Mentor Data Flow
+        Mentor -->|Meeting Details| MMS
+        Mentor -->|Student Evaluation| MMS
+        Mentor -->|Report Request| MMS
+    
+        MMS -->|Student Information| Mentor
+        MMS -->|Meeting History| Mentor
+        MMS -->|Improvement Reports| Mentor
+    
+        %% Mentee Data Flow
+        Mentee -->|Personal Details| MMS
+        Mentee -->|Extracurricular Activities| MMS
+        Mentee -->|Achievement Information| MMS
+    
+        MMS -->|Meeting Feedback| Mentee
+        MMS -->|Mentor Remarks| Mentee
+        MMS -->|Improvement Reports| Mentee
+    
+        %% Psychologist Data Flow
+        Psychologist -->|Counseling Notes| MMS
+        Psychologist -->|Psychological Remarks| MMS
+    
+        MMS -->|Referred Student Details| Psychologist
+        MMS -->|Meeting Records| Psychologist
+    
+        %% Admin Data Flow
+        Admin -->|User Creation Data| MMS
+        Admin -->|Role Assignment| MMS
+        Admin -->|Mentor Allocation| MMS
+    
+        MMS -->|User Reports| Admin
+        MMS -->|System Summary Reports| Admin
+
+
+LEVEL 1
+
+      %% External Entities
+      Mentor["Mentor (Staff Advisor)"]
+      Mentee["Mentee (Student)"]
+      Psychologist["Psychologist"]
+      Admin["Admin"]
+      
+      %% Processes
+      P1(("1.0 Manage Students"))
+      P2(("2.0 Conduct Mentoring Meeting"))
+      P3(("3.0 Generate Improvement Report"))
+      P4(("4.0 Manage Activities & Achievements"))
+      P5(("5.0 Psychological Referral System"))
+      
+      %% Data Stores
+      D1[(Student Database)]
+      D2[(Meeting Records)]
+      D3[(Achievement Records)]
+      D4[(Counseling Records)]
+      D5[(User & Role Database)]
+      
+      %% -------------------------
+      %% Admin Flow
+      Admin -->|User Creation / Role Assignment| P1
+      P1 --> D5
+      D5 --> P1
+      P1 -->|Updated User Info| Admin
+      
+      %% -------------------------
+      %% Mentor Flow
+      Mentor -->|Student Evaluation| P2
+      P2 --> D2
+      D2 --> P2
+      P2 -->|Meeting Confirmation| Mentor
+      
+      Mentor -->|Report Request| P3
+      P3 --> D2
+      P3 -->|Generated Report| Mentor
+      
+      %% -------------------------
+      %% Mentee Flow
+      Mentee -->|Personal Details| P1
+      P1 --> D1
+      D1 --> P1
+      
+      Mentee -->|Extracurricular Activities| P4
+      P4 --> D3
+      D3 --> P4
+      P4 -->|Activity Confirmation| Mentee
+      
+      P3 -->|Improvement Report| Mentee
+      
+      %% -------------------------
+      %% Psychologist Flow
+      P2 -->|Referred Student Details| P5
+      Psychologist -->|Counseling Notes| P5
+      P5 --> D4
+      D4 --> P5
+      P5 -->|Counseling Feedback| Psychologist
+
+LEVEL 2
+
+      flowchart LR
+      
+      %% External Entities
+      Mentor["Mentor (Staff Advisor)"]
+      Mentee["Mentee (Student)"]
+      
+      %% Main Parent Process Reference
+      P2(("2.0 Conduct Mentoring Meeting"))
+      
+      %% Sub Processes
+      P21(("2.1 Select Student"))
+      P22(("2.2 Record Meeting Details"))
+      P23(("2.3 Evaluate Performance"))
+      P24(("2.4 Store Meeting Record"))
+      P25(("2.5 Notify Student"))
+      
+      %% Data Stores
+      D1[(Student Database)]
+      D2[(Meeting Records)]
+      D3[(Performance Evaluation Records)]
+      
+      %% -------------------------
+      %% Flow Connections
+      
+      Mentor -->|Student Selection Request| P21
+      P21 --> D1
+      D1 --> P21
+      P21 -->|Selected Student Info| P22
+      
+      P22 -->|Meeting Notes| P23
+      P23 -->|Evaluation Data| P24
+      
+      P24 --> D2
+      P23 --> D3
+      
+      P24 -->|Meeting Confirmation| P25
+      P25 -->|Meeting Notification| Mentee
+
+D2 -->|Previous Meeting History| P23
