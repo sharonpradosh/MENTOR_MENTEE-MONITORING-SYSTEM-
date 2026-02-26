@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "prompt",
+ "creation": "2026-02-25 23:18:31.087867",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "mentee_name",
+  "phn_no",
+  "column_break_xhyl",
+  "email",
+  "department",
+  "mentor"
+ ],
+ "fields": [
+  {
+   "fieldname": "mentee_name",
+   "fieldtype": "Data",
+   "label": "Mentee_name"
+  },
+  {
+   "fieldname": "phn_no",
+   "fieldtype": "Data",
+   "label": "Phn_no"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Select",
+   "label": "Department",
+   "options": "CSE\nECE\nEEE\nME"
+  },
+  {
+   "fieldname": "column_break_xhyl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mentor",
+   "fieldtype": "Link",
+   "label": "Mentor",
+   "options": "Mentor"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-25 23:45:19.306245",
+ "modified_by": "Administrator",
+ "module": "Mentoring System",
+ "name": "Mentee",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
