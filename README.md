@@ -1,6 +1,6 @@
-### mentoring system 
+### Mentoring system
 
-a mentoring platform with mentors, mentee, and psychologist
+a mentoring platform with mentors
 
 ### Installation
 

@@ -3,7 +3,7 @@ name = "mentoring_system"
 authors = [
     { name = "amrutha", email = "vvamrutha4@gmail.com"}
 ]
-description = "a mentoring platform with mentors, mentee, and psychologist"
+description = "a mentoring platform with mentors"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]

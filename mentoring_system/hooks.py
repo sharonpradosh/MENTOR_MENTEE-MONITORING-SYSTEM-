@@ -1,7 +1,7 @@
 app_name = "mentoring_system"
-app_title = "mentoring system "
+app_title = "Mentoring system"
 app_publisher = "amrutha"
-app_description = "a mentoring platform with mentors, mentee, and psychologist"
+app_description = "a mentoring platform with mentors"
 app_email = "vvamrutha4@gmail.com"
 app_license = "mit"
 
@@ -15,7 +15,7 @@ app_license = "mit"
 # 	{
 # 		"name": "mentoring_system",
 # 		"logo": "/assets/mentoring_system/logo.png",
-# 		"title": "mentoring system ",
+# 		"title": "Mentoring system",
 # 		"route": "/mentoring_system",
 # 		"has_permission": "mentoring_system.api.permission.has_app_permission"
 # 	}
