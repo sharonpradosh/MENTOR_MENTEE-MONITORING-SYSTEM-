@@ -1,56 +1,7 @@
-# Ignore Project_group_15 subdirectory
-Project_group_15/
-
-# Python
-__pycache__/
-*.py[cod]
-*.pyc
-*.pyo
-*.pyd
-.env
-.venv
-venv/
-env/
-ENV/
-bench-env/
-env.bak/
-venv.bak/
-
-# Frappe/Bench
-sites/*
-!sites/apps.txt
-!sites/common_site_config.json
-sites/assets/
-logs/
-backups/
-.bench
-config/
-
-# Docker
-*.log
-*.pid
-*.sock
-docker-compose.override.yml
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swp
-*.swo
-*~
 .DS_Store
-Thumbs.db
-
-# Database
-*.db
-*.sqlite3
-
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Node modules
-node_modules/
+*.pyc
+*.egg-info
+*.swp
+tags
+node_modules
+__pycache__

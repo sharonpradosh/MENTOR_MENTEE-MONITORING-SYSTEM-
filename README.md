@@ -1,19 +1,41 @@
-MENTORING SYSTEM
+### Mentoring system
+
+a mentoring platform with mentors
+
+### Installation
+
+You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+
+```bash
+cd $PATH_TO_YOUR_BENCH
+bench get-app $URL_OF_THIS_REPO --branch develop
+bench install-app mentoring_system
+```
+
+### Contributing
+
+This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+
+```bash
+cd apps/mentoring_system
+pre-commit install
+```
+
+Pre-commit is configured to use the following tools for checking and formatting your code:
+
+- ruff
+- eslint
+- prettier
+- pyupgrade
+
+### CI
+
+This app can use GitHub Actions for CI. The following workflows are configured:
+
+- CI: Installs this app and runs unit tests on every push to `develop` branch.
+- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
 
 
+### License
 
-Aleesha PS = aleesha\_23b026cs@gecwyd.ac.in
-
-Amrutha VV = amrutha\_23b125cs@gecwyd.ac.in
-
-Govind Krishnan AP = govind\_23b154cs@gecwyd.ac.in
-
-Sharon Pradosh = sharon\_23b054cs@gecwyd.ac.in
-
-
-
-Guide:Riji R=riji@gecwyd.ac.in
-
-
-
-Our project is a mentoring system in our campus. In the mentoring system that includes the mentor and  mentee .The mentor is the staff advisor ,in each class there is 2 class advisors,and also we add a phycologist for further informations . Mentee refered as students . In computer science department  there are 4 years and s2,s4,s6,s8 semesters .And the mentor conduct meetings and based on the meeting generate the reports that students improvement. There is a sepearate dashboards for the mentor and mentee. In mentee dashboard add the extra-carricular activities and the achievements of the students. Well we create this project using the erpnext software. This is the brief idea about our project.
+mit

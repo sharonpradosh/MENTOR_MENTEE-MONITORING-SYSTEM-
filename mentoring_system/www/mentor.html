@@ -1,0 +1,116 @@
+{% extends "templates/web.html" %}
+
+{% block style %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .page-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+    
+    .mentor-grid {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .mentor-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+        border-top: 4px solid #3498db;
+    }
+    
+    .mentor-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .mentor-name {
+        font-size: 1.5em;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+    
+    .mentor-expertise {
+        color: #3498db;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+    
+    .mentor-bio {
+        color: #7f8c8d;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+    
+    .mentor-email {
+        color: #7f8c8d;
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+    
+    .contact-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background: #3498db;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+        transition: background 0.3s;
+    }
+    
+    .contact-btn:hover {
+        background: #2980b9;
+    }
+    
+    .no-mentors {
+        text-align: center;
+        padding: 60px;
+        color: #7f8c8d;
+        grid-column: 1 / -1;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Our Mentors</h1>
+    <p>Connect with experienced professionals ready to guide you</p>
+</div>
+
+<div class="mentor-grid">
+    {% set mentors = frappe.get_all("Mentor", fields=["mentor_name", "expertise", "bio", "email", "experience_years"]) %}
+    
+    {% for mentor in mentors %}
+    <div class="mentor-card">
+        <h3 class="mentor-name">{{ mentor.mentor_name }}</h3>
+        <div class="mentor-expertise">{{ mentor.expertise or "General Mentoring" }}</div>
+        <div class="mentor-bio">{{ mentor.bio or "Experienced mentor ready to help you grow." }}</div>
+        <div class="mentor-email">📧 {{ mentor.email }}</div>
+        {% if mentor.experience_years %}
+        <div class="mentor-email">⏱️ {{ mentor.experience_years }} years experience</div>
+        {% endif %}
+        <a href="mailto:{{ mentor.email }}" class="contact-btn">Contact Mentor</a>
+    </div>
+    {% else %}
+    <div class="no-mentors">
+        <h3>No mentors available yet</h3>
+        <p>Check back soon!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
