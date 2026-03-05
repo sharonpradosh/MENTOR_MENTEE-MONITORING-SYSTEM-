@@ -1,0 +1,44 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Mentor List</h2>
+
+    <input type="text" id="searchInput" 
+           class="form-control mb-4" 
+           placeholder="Search Mentor...">
+
+    <div class="row" id="mentorCards">
+        {% set mentors = frappe.get_all("Mentor",
+            fields=["mentor_name", "email", "phone", "department"]) %}
+
+        {% for mentor in mentors %}
+        <div class="col-md-4 mb-4">
+            <div class="card p-3 shadow">
+                <h5>{{ mentor.mentor_name }}</h5>
+                <p>
+                    {{ mentor.email }} <br>
+                    {{ mentor.phone }} <br>
+                    {{ mentor.department }}
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        card.parentElement.style.display =
+            card.innerText.toLowerCase().includes(value)
+            ? "" : "none";
+    });
+});
+</script>
+
+{% endblock %}

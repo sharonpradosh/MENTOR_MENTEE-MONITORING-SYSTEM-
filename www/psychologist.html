@@ -1,0 +1,49 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Psychologist List</h2>
+
+    <input type="text" id="searchInput" 
+           class="form-control mb-4" 
+           placeholder="Search Psychologist...">
+
+    <div class="row" id="psychologistCards">
+
+        {% set psychologists = frappe.get_all(
+            "Psychologist",
+            fields=["name","psychologist_name","specialization","email","phone"],
+            ignore_permissions=True
+        ) %}
+
+        {% for psychologist in psychologists %}
+        <div class="col-md-4 mb-4">
+            <div class="card p-3 shadow">
+                <h5>{{ psychologist.psychologist_name }}</h5>
+                <p>
+                    <strong>Specialization:</strong> {{ psychologist.specialization }} <br>
+                    <strong>Email:</strong> {{ psychologist.email }} <br>
+                    <strong>Phone:</strong> {{ psychologist.phone }}
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        card.parentElement.style.display =
+            card.innerText.toLowerCase().includes(value)
+            ? "" : "none";
+    });
+});
+</script>
+
+{% endblock %}
