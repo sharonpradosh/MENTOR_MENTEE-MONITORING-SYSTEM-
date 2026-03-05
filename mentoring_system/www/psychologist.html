@@ -1,0 +1,149 @@
+{% extends "templates/web.html" %}
+
+{% block style %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .page-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+    
+    .psychologist-grid {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+    }
+    
+    .psychologist-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+        border-top: 4px solid #e74c3c;
+    }
+    
+    .psychologist-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .psychologist-name {
+        font-size: 1.5em;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    
+    .psychologist-specialization {
+        color: #e74c3c;
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+    }
+    
+    .psychologist-qualifications {
+        color: #7f8c8d;
+        margin-bottom: 10px;
+        font-style: italic;
+    }
+    
+    .psychologist-bio {
+        color: #2c3e50;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+    
+    .psychologist-email {
+        color: #7f8c8d;
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+    
+    .license-info {
+        color: #7f8c8d;
+        font-size: 0.9em;
+        margin-bottom: 15px;
+        padding-top: 10px;
+        border-top: 1px solid #ecf0f1;
+    }
+    
+    .appointment-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background: #e74c3c;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-right: 10px;
+        transition: background 0.3s;
+    }
+    
+    .appointment-btn:hover {
+        background: #c0392b;
+    }
+    
+    .email-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background: #95a5a6;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+    
+    .email-btn:hover {
+        background: #7f8c8d;
+    }
+    
+    .no-psychologists {
+        text-align: center;
+        padding: 60px;
+        color: #7f8c8d;
+        grid-column: 1 / -1;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Our Psychologists</h1>
+    <p>Professional mental health support for your well-being</p>
+</div>
+
+<div class="psychologist-grid">
+    {% set psychologists = frappe.get_all("Psychologist", fields=["psychologist_name", "specialization", "qualifications", "bio", "email", "license_number"]) %}
+    
+    {% for psychologist in psychologists %}
+    <div class="psychologist-card">
+        <h3 class="psychologist-name">{{ psychologist.psychologist_name }}</h3>
+        <div class="psychologist-specialization">{{ psychologist.specialization or "General Psychology" }}</div>
+        <div class="psychologist-qualifications">{{ psychologist.qualifications or "Qualified Professional" }}</div>
+        <div class="psychologist-bio">{{ psychologist.bio or "Experienced psychologist dedicated to helping you thrive." }}</div>
+        <div class="psychologist-email">📧 {{ psychologist.email }}</div>
+        {% if psychologist.license_number %}
+        <div class="license-info">🔑 License: {{ psychologist.license_number }}</div>
+        {% endif %}
+        <div>
+            <a href="#" class="appointment-btn">Book Session</a>
+            <a href="mailto:{{ psychologist.email }}" class="email-btn">Email</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="no-psychologists">
+        <h3>No psychologists available yet</h3>
+        <p>Check back soon for professional support!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
