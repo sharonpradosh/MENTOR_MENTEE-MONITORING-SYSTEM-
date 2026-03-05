@@ -1,4 +1,4 @@
-# Copyright (c) 2026, GEC Wayanad and Contributors
+# Copyright (c) 2026, Aleesha and Contributors
 # See license.txt
 
 # import frappe

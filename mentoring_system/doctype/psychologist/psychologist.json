@@ -1,23 +1,20 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "prompt",
- "creation": "2026-02-25 23:24:12.035812",
+ "creation": "2026-03-03 22:11:25.175173",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "psychologist_name",
   "specialization",
-  "phone_no",
-  "column_break_aftr",
-  "mentee",
-  "remarks"
+  "phone",
+  "email"
  ],
  "fields": [
   {
    "fieldname": "psychologist_name",
    "fieldtype": "Data",
-   "label": "Psychologist_name"
+   "label": "Psychologist name"
   },
   {
    "fieldname": "specialization",
@@ -25,34 +22,23 @@
    "label": "Specialization"
   },
   {
-   "fieldname": "phone_no",
-   "fieldtype": "Int",
-   "label": "Phone_no"
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
   },
   {
-   "fieldname": "mentee",
-   "fieldtype": "Link",
-   "label": "Mentee",
-   "options": "Mentee"
-  },
-  {
-   "fieldname": "column_break_aftr",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "remarks",
-   "fieldtype": "Small Text",
-   "label": "Remarks"
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-25 23:45:07.526086",
+ "modified": "2026-03-05 05:50:08.708724",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Psychologist",
- "naming_rule": "Set by user",
  "owner": "Administrator",
  "permissions": [
   {

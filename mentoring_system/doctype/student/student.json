@@ -1,28 +1,21 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "prompt",
- "creation": "2026-02-25 23:18:31.087867",
+ "creation": "2026-02-28 23:22:33.291313",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "mentee_name",
-  "phn_no",
-  "column_break_xhyl",
+  "student_name",
   "email",
-  "department",
-  "mentor"
+  "phone",
+  "course",
+  "department"
  ],
  "fields": [
   {
-   "fieldname": "mentee_name",
+   "fieldname": "student_name",
    "fieldtype": "Data",
-   "label": "Mentee_name"
-  },
-  {
-   "fieldname": "phn_no",
-   "fieldtype": "Data",
-   "label": "Phn_no"
+   "label": "Student name"
   },
   {
    "fieldname": "email",
@@ -30,30 +23,29 @@
    "label": "Email"
   },
   {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Data",
+   "label": "Course"
+  },
+  {
    "fieldname": "department",
    "fieldtype": "Select",
    "label": "Department",
-   "options": "CSE\nECE\nEEE\nME"
-  },
-  {
-   "fieldname": "column_break_xhyl",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "mentor",
-   "fieldtype": "Link",
-   "label": "Mentor",
-   "options": "Mentor"
+   "options": "ECE\nCSE\nME\nEEE"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-25 23:45:19.306245",
+ "modified": "2026-02-28 23:52:56.227192",
  "modified_by": "Administrator",
  "module": "Mentoring System",
- "name": "Mentee",
- "naming_rule": "Set by user",
+ "name": "Student",
  "owner": "Administrator",
  "permissions": [
   {

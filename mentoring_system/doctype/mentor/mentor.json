@@ -1,17 +1,15 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "prompt",
- "creation": "2026-02-23 19:52:40.843147",
+ "creation": "2026-03-03 20:15:01.098992",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "mentor_section",
   "mentor_name",
-  "department",
   "email",
-  "column_break_zpty",
-  "phone"
+  "phone",
+  "department"
  ],
  "fields": [
   {
@@ -22,44 +20,32 @@
   {
    "fieldname": "mentor_name",
    "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Mentor name",
-   "reqd": 1
-  },
-  {
-   "fieldname": "department",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Department",
-   "reqd": 1
+   "label": "Mentor_Name"
   },
   {
    "fieldname": "email",
    "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Email",
-   "reqd": 1
+   "label": "Email"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Select",
+   "label": "Department",
+   "options": "CSE\nECE\nME\nEEE"
   },
   {
    "fieldname": "phone",
    "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Phone",
-   "reqd": 1
-  },
-  {
-   "fieldname": "column_break_zpty",
-   "fieldtype": "Column Break"
+   "label": "Phone"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-26 15:02:50.477457",
+ "modified": "2026-03-03 23:47:52.330352",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Mentor",
- "naming_rule": "Set by user",
  "owner": "Administrator",
  "permissions": [
   {
@@ -71,17 +57,6 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Script Manager",
    "share": 1,
    "write": 1
   }

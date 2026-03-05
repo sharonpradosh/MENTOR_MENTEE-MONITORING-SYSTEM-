@@ -1,4 +1,4 @@
-# Copyright (c) 2026, GEC Wayanad and Contributors
+# Copyright (c) 2026, Aleesha and Contributors
 # See license.txt
 
 # import frappe
@@ -13,9 +13,9 @@ IGNORE_TEST_RECORD_DEPENDENCIES = []  # eg. ["User"]
 
 
 
-class IntegrationTestMentee(IntegrationTestCase):
+class IntegrationTestPsychologistmeeting(IntegrationTestCase):
 	"""
-	Integration tests for Mentee.
+	Integration tests for Psychologistmeeting.
 	Use this class for testing interactions between multiple components.
 	"""
 
