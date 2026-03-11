@@ -37,110 +37,48 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // Performance Chart
     // ==========================================
-    const examChartCanvas = document.getElementById('seriesExamChart');
+    const examChartCanvas = document.getElementById("seriesExamChart");
 
-    if (examChartCanvas) {
-        new Chart(examChartCanvas, {
-            type: 'line',
-            data: {
-                labels: ['Series 1', 'Series 2', 'Series 3'],
-                datasets: [
-                    {
-                        label: 'Mathematics',
-                        data: [78, 85, 91],
-                        borderColor: '#4F46E5',
-                        backgroundColor: 'transparent',
-                        tension: 0.4,
-                        borderWidth: 3,
-                        pointRadius: 4,
-                        pointHoverRadius: 6
-                    },
-                    {
-                        label: 'Physics',
-                        data: [72, 76, 83],
-                        borderColor: '#10B981',
-                        backgroundColor: 'transparent',
-                        tension: 0.4,
-                        borderWidth: 3,
-                        pointRadius: 4,
-                        pointHoverRadius: 6
-                    },
-                    {
-                        label: 'Chemistry',
-                        data: [68, 74, 80],
-                        borderColor: '#F59E0B',
-                        backgroundColor: 'transparent',
-                        tension: 0.4,
-                        borderWidth: 3,
-                        pointRadius: 4,
-                        pointHoverRadius: 6
-                    },
-                    {
-                        label: 'Computer Science',
-                        data: [85, 88, 94],
-                        borderColor: '#EF4444',
-                        backgroundColor: 'transparent',
-                        tension: 0.4,
-                        borderWidth: 3,
-                        pointRadius: 4,
-                        pointHoverRadius: 6
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                interaction: {
-                    mode: 'index',
-                    intersect: false
-                },
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top',
-                        labels: {
-                            usePointStyle: true,
-                            pointStyle: 'circle',
-                            font: {
-                                family: 'Inter',
-                                size: 13
-                            }
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: '#111827',
-                        padding: 12,
-                        displayColors: true,
-                        callbacks: {
-                            label: function (context) {
-                                return `${context.dataset.label}: ${context.raw}%`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        min: 0,
-                        max: 100,
-                        ticks: {
-                            callback: function (value) {
-                                return value + '%';
-                            }
-                        },
-                        grid: {
-                            color: '#E5E7EB'
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    }
-                }
-            }
-        });
-    }
+if (examChartCanvas && typeof performanceData !== "undefined") {
+
+    const subjects = {};
+    const seriesSet = new Set();
+
+    performanceData.forEach(row => {
+
+        seriesSet.add(row.series);
+
+        if (!subjects[row.subject]) {
+            subjects[row.subject] = {};
+        }
+
+        subjects[row.subject][row.series] = row.mark;
+
+    });
+
+    const seriesLabels = Array.from(seriesSet).sort();
+
+    const datasets = Object.keys(subjects).map(subject => ({
+        label: subject,
+        data: seriesLabels.map(series => subjects[subject][series] || 0),
+        tension: 0.4,
+        borderWidth: 3,
+        fill: false
+    }));
+
+    new Chart(examChartCanvas, {
+        type: "line",
+        data: {
+            labels: seriesLabels,
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+}
 
     // ==========================================
     // Generic Modal Helpers
@@ -429,28 +367,6 @@ document.getElementById("searchInput").addEventListener("keyup", function() {
             ? ""
             : "none";
     });
-    
 
 });
-
-});
-document.getElementById("contact-mentor-form").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const message = document.getElementById("contact-message").value;
-
-    frappe.call({
-        method: "frappe.client.set_value",
-        args: {
-            doctype: "Mentor",
-            name: "{{ student.mentor_name }}",
-            fieldname: {
-                message: message
-            }
-        },
-        callback: function(r) {
-            frappe.msgprint("Message sent to mentor");
-            document.getElementById("contact-message").value = "";
-        }
-    });
 });

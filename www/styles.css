@@ -54,6 +54,80 @@ body {
     font-size: 14px;
 }
 
+/* Force full width in Frappe web pages */
+body .container,
+body .page-container,
+body .page-content,
+body .page-content-wrapper,
+body .layout-main-section,
+body .dashboard-wrapper,
+body .main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+/* Remove internal padding */
+.page-content-wrapper {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Ensure your dashboard fills screen */
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+report-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-top: 10px;
+    background: #fff;
+}
+
+.report-icon i {
+    font-size: 28px;
+    color: #e74c3c;
+}
+
+.report-info {
+    flex: 1;
+    margin-left: 15px;
+}
+
+.report-info h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.report-info p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #777;
+}
+
+/* Make main content stretch */
+.main-content {
+    width: 100%;
+    max-width: 100%;
+}
+
 a {
     text-decoration: none;
     color: inherit;
@@ -91,16 +165,13 @@ textarea:focus {
 /* =========================================
    Layout Architecture
    ========================================= */
-.app-container {
-    display: flex;
-    min-height: 100vh;
+.app-container{
+    width:100%;
 }
 
 .main-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    margin-left: var(--sidebar-width);
+    width:100%;
+    margin-left:0;
 }
 
 /* =========================================
@@ -138,6 +209,26 @@ textarea:focus {
 
 .logo i {
     font-size: 28px;
+}
+.topbar,
+.navbar,
+header {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+.topbar-logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:20px;
+    font-weight:600;
+}
+
+.topbar-logo i{
+    font-size:24px;
+    color:#6366f1;
 }
 
 .nav-links {

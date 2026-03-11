@@ -34,6 +34,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     createMobileToggle();
 
+// ==========================================
+    // Download Report Button
+    // ==========================================
+   const btnDownloadReport = document.getElementById("btn-download-report");
+
+if (btnDownloadReport) {
+    btnDownloadReport.addEventListener("click", function () {
+        const student = this.dataset.student;
+        window.open(`/api/method/your_app.api.download_student_report?student=${encodeURIComponent(student)}`);
+    });
+}
+    
     // ==========================================
     // Performance Chart
     // ==========================================
@@ -356,6 +368,7 @@ if (editForm) {
 
     });
     }
+    
 document.getElementById("searchInput").addEventListener("keyup", function() {
 
     let value = this.value.toLowerCase();
@@ -370,3 +383,5 @@ document.getElementById("searchInput").addEventListener("keyup", function() {
 
 });
 });
+
+
