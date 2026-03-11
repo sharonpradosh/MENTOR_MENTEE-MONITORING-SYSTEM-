@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "prompt",
  "creation": "2026-03-03 22:19:07.391936",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -24,10 +25,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-03 22:21:04.689435",
+ "modified": "2026-03-07 22:52:47.929987",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Psychologist meeting report",
+ "naming_rule": "Set by user",
  "owner": "Administrator",
  "permissions": [
   {

@@ -1,48 +1,120 @@
 {
  "actions": [],
  "allow_rename": 1,
- "creation": "2026-02-28 23:22:33.291313",
+ "creation": "2026-03-08 00:17:33.903525",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "student_name",
   "email",
+  "department",
+  "semester",
   "phone",
-  "course",
-  "department"
+  "enrollment_date",
+  "mentor_name",
+  "mentor_email",
+  "mentor_phone",
+  "subject",
+  "message",
+  "request",
+  "achievements",
+  "skills",
+  "meeting",
+  "performance"
  ],
  "fields": [
   {
    "fieldname": "student_name",
    "fieldtype": "Data",
-   "label": "Student name"
+   "label": "student_name"
   },
   {
    "fieldname": "email",
    "fieldtype": "Data",
-   "label": "Email"
-  },
-  {
-   "fieldname": "phone",
-   "fieldtype": "Data",
-   "label": "Phone"
-  },
-  {
-   "fieldname": "course",
-   "fieldtype": "Data",
-   "label": "Course"
+   "label": "email"
   },
   {
    "fieldname": "department",
    "fieldtype": "Select",
-   "label": "Department",
-   "options": "ECE\nCSE\nME\nEEE"
+   "label": "department",
+   "options": "Computer science\nElectronics and communication\nElectrical and electronics\nMechanical engineering\nCivil engineering"
+  },
+  {
+   "fieldname": "semester",
+   "fieldtype": "Select",
+   "label": "semester",
+   "options": "1\n2\n3\n4\n5\n6\n7\n8"
+  },
+  {
+   "fieldname": "enrollment_date",
+   "fieldtype": "Date",
+   "label": "enrollment_date"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "phone"
+  },
+  {
+   "fieldname": "mentor_name",
+   "fieldtype": "Data",
+   "label": "mentor_name"
+  },
+  {
+   "fieldname": "mentor_email",
+   "fieldtype": "Data",
+   "label": "mentor_email"
+  },
+  {
+   "fieldname": "mentor_phone",
+   "fieldtype": "Data",
+   "label": "mentor_phone"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "subject"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Message"
+  },
+  {
+   "fieldname": "request",
+   "fieldtype": "Table",
+   "label": "Request",
+   "options": "Student_request"
+  },
+  {
+   "fieldname": "achievements",
+   "fieldtype": "Table",
+   "label": "achievements",
+   "options": "student_achievements"
+  },
+  {
+   "fieldname": "skills",
+   "fieldtype": "Table",
+   "label": "skills",
+   "options": "Student_skill"
+  },
+  {
+   "fieldname": "meeting",
+   "fieldtype": "Table",
+   "label": "meeting",
+   "options": "upcoming_meetings"
+  },
+  {
+   "fieldname": "performance",
+   "fieldtype": "Table",
+   "label": "performance",
+   "options": "student_exam_performance"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-28 23:52:56.227192",
+ "modified": "2026-03-10 03:19:31.985979",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Student",
@@ -65,5 +137,6 @@
  "rows_threshold_for_grid_search": 20,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1
 }

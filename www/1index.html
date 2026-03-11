@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons for modern, clean iconography -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ph-fill ph-student"></i>
+                    <span>EduDash</span>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item active">
+                    <a href="#">
+                        <i class="ph ph-squares-four"></i>
+                        <span>Overview</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="student.html">
+                        <i class="ph ph-users"></i>
+                        <span>Students</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="courses.html">
+                        <i class="ph ph-books"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="mentors.html">
+                        <i class="ph ph-chalkboard-teacher"></i>
+                        <span>Mentors</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html">
+                        <i class="ph ph-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i class="ph ph-gear"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item logout">
+                    <i class="ph ph-sign-out"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search students, courses...">
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i class="ph ph-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff&rounded=true"
+                            alt="Admin Profile">
+                        <div class="user-info">
+                            <span class="user-name">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-wrapper">
+                <div class="page-header">
+                    <h1>Dashboard Overview</h1>
+                    <p class="subtitle">Welcome back! Here's what's happening today.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="ph ph-users-three"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Total Students</h3>
+                            <p class="stat-number">1,248</p>
+                            <span class="trend positive">
+                                <i class="ph ph-trend-up"></i> +12% this month
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="ph ph-book-open"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Active Courses</h3>
+                            <p class="stat-number">42</p>
+                            <span class="trend neutral">
+                                <i class="ph ph-minus"></i> Same as last month
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="ph ph-user-focus"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Needs Attention</h3>
+                            <p class="stat-number">18</p>
+                            <span class="trend negative">
+                                <i class="ph ph-trend-up"></i> +4 this week
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="ph ph-check-circle"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Attendance Rate</h3>
+                            <p class="stat-number">94%</p>
+                            <span class="trend positive">
+                                <i class="ph ph-trend-up"></i> +2% this week
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Data Table Section -->
+                <section class="recent-activity">
+                    <div class="section-header">
+                        <h2>Recent Students</h2>
+                        <button class="primary-btn">
+                            <i class="ph ph-plus"></i> Add Student
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>ID / Roll No.</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-table-body">
+                                <!-- Dummy data initially, but should be replaced by Frappe data -->
+                                <tr>
+                                    <td>
+                                        <div class="student-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Emma+Watson&background=f3e8ff&color=7e22ce&rounded=true"
+                                                alt="Emma">
+                                            <div>
+                                                <p class="name"><a href="student.html">Emma Watson</a></p>
+                                                <p class="email">emma.w@university.edu</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>CSE-2024-001</td>
+                                    <td>Computer Science</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="action-btn"><i class="ph ph-dots-three"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="student-cell">
+                                            <img src="https://ui-avatars.com/api/?name=James+Smith&background=dbeafe&color=1d4ed8&rounded=true"
+                                                alt="James">
+                                            <div>
+                                                <p class="name"><a href="student.html">James Smith</a></p>
+                                                <p class="email">jsmith@university.edu</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>MEC-2024-042</td>
+                                    <td>Mechanical Eng.</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                    <td>
+                                        <button class="action-btn"><i class="ph ph-dots-three"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="student-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Sophia+Chen&background=fee2e2&color=b91c1c&rounded=true"
+                                                alt="Sophia">
+                                            <div>
+                                                <p class="name"><a href="student.html">Sophia Chen</a></p>
+                                                <p class="email">schen.art@university.edu</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>ART-2023-118</td>
+                                    <td>Arts & Design</td>
+                                    <td><span class="status-badge warning">At Risk</span></td>
+                                    <td>
+                                        <button class="action-btn"><i class="ph ph-dots-three"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="student-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Liam+Davis&background=f3f4f6&color=374151&rounded=true"
+                                                alt="Liam">
+                                            <div>
+                                                <p class="name"><a href="student.html">Liam Davis</a></p>
+                                                <p class="email">ldavis@university.edu</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>EC-2022-075</td>
+                                    <td>Electronics</td>
+                                    <td><span class="status-badge inactive">Inactive</span></td>
+                                    <td>
+                                        <button class="action-btn"><i class="ph ph-dots-three"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Student Modal (Hidden by default) -->
+    <div id="add-student-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add New Student</h2>
+                <button class="close-modal-btn"><i class="ph ph-x"></i></button>
+            </div>
+
+            <form id="add-student-form">
+                <div class="form-group">
+                    <label for="student-name">Full Name</label>
+                    <input type="text" id="student-name" name="student_name" placeholder="E.g., John Doe" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student-id">Roll Number / ID</label>
+                        <input type="text" id="student-id" name="roll_number" placeholder="E.g., CSE-2024-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-email">Email Address</label>
+                        <input type="email" id="student-email" name="email" placeholder="john@university.edu" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student-dept">Department</label>
+                        <select id="student-dept" name="department" required>
+                            <option value="">Select Department...</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mechanical Eng.">Mechanical Engineering</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Arts & Design">Arts & Design</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-status">Status</label>
+                        <select id="student-status" name="status" required>
+                            <option value="Active">Active</option>
+                            <option value="At Risk">At Risk</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="submit-btn">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script for interactions -->
+    <script src="script.js"></script>
+</body>
+
+</html>

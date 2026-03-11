@@ -1,0 +1,57 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-03-10 03:01:36.021094",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "date",
+  "time",
+  "meeting_name",
+  "meeting_style",
+  "mentor_psycho_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "date"
+  },
+  {
+   "fieldname": "time",
+   "fieldtype": "Time",
+   "label": "time"
+  },
+  {
+   "fieldname": "meeting_name",
+   "fieldtype": "Data",
+   "label": "meeting_name"
+  },
+  {
+   "fieldname": "meeting_style",
+   "fieldtype": "Select",
+   "label": "meeting_style",
+   "options": "In person\nOnline"
+  },
+  {
+   "fieldname": "mentor_psycho_name",
+   "fieldtype": "Data",
+   "label": "mentor_psycho_name"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-03-10 03:05:40.979095",
+ "modified_by": "Administrator",
+ "module": "Mentoring System",
+ "name": "upcoming_meetings",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

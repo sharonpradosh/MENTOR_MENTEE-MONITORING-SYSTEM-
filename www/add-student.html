@@ -6,33 +6,19 @@
     <h2>Add Student</h2>
 
     <form id="studentForm">
-        <input type="text" name="student_name" 
-               class="form-control mb-3" 
-               placeholder="Name" required>
 
-        <input type="email" name="email" 
-               class="form-control mb-3" 
-               placeholder="Email" required>
+        <input type="text" name="student_name"
+               class="form-control mb-3"
+               placeholder="Student Name" required>
 
-        <input type="text" name="phone" 
-               class="form-control mb-3" 
-               placeholder="Phone" required>
+        <input type="text" name="phone_no"
+               class="form-control mb-3"
+               placeholder="Phone Number" required>
 
-        <input type="text" name="course" 
-               class="form-control mb-3" 
-               placeholder="Course" required>
-
-		<select name="department" class="form-control mb-3" required>
-    <option value="">Select Department</option>
-    <option value="CSE">CSE</option>
-    <option value="EEE">EEE</option>
-    <option value="ECE">ECE</option>
-    <option value="ME">ME</option>
-</select>
-               
         <button type="submit" class="btn btn-success">
             Submit
         </button>
+
     </form>
 
     <p id="msg" class="mt-3 text-success"></p>
@@ -48,10 +34,7 @@ document.getElementById("studentForm").addEventListener("submit", function(e){
         method: "mentoring_system.studentapi.add_student",
         args: {
             student_name: data.get("student_name"),
-            email: data.get("email"),
-            phone: data.get("phone"),
-            course: data.get("course"),
-            department: data.get("department")
+            phone_no: data.get("phone_no")
         },
         callback: function(r) {
             document.getElementById("msg").innerText = r.message;

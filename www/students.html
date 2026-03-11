@@ -1,36 +1,39 @@
-{% extends "templates/web.html" %}
+% extends "templates/web.html" %}
 
 {% block page_content %}
 
 <div class="container mt-5">
     <h2 class="text-center mb-4">Student List</h2>
 
-    <input type="text" id="searchInput" 
-           class="form-control mb-4" 
+    <input type="text" id="searchInput"
+           class="form-control mb-4"
            placeholder="Search Student...">
 
     <div class="row" id="studentCards">
+
         {% set students = frappe.get_all("Student",
-            fields=["student_name", "email", "phone", "course","department"]) %}
+            fields=["student_name", "phone_no"]) %}
 
         {% for student in students %}
         <div class="col-md-4 mb-4">
             <div class="card p-3 shadow">
+
                 <h5>{{ student.student_name }}</h5>
+
                 <p>
-                    {{ student.email }} <br>
-                    {{ student.phone }} <br>
-                    {{ student.course }} <br>
-                    {{ student.department }}
+                    Phone: {{ student.phone_no }}
                 </p>
+
             </div>
         </div>
         {% endfor %}
+
     </div>
 </div>
 
 <script>
 document.getElementById("searchInput").addEventListener("keyup", function() {
+
     let value = this.value.toLowerCase();
     let cards = document.querySelectorAll(".card");
 
@@ -40,6 +43,7 @@ document.getElementById("searchInput").addEventListener("keyup", function() {
             ? ""
             : "none";
     });
+
 });
 </script>
 

@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "prompt",
  "creation": "2026-03-03 22:11:25.175173",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -35,10 +36,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-05 05:50:08.708724",
+ "modified": "2026-03-07 22:52:56.715461",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Psychologist",
+ "naming_rule": "Set by user",
  "owner": "Administrator",
  "permissions": [
   {
