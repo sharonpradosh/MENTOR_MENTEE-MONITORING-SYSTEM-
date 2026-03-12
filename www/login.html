@@ -106,17 +106,26 @@ function handleLogin(event) {
             email: email,
             role: selectedRole
         },
-        callback: function(r) {
-            if (r.message && r.message.status === "success") {
+      callback: function(r) {
+    if (r.message && r.message.status === "success") {
 
-                localStorage.setItem("user", JSON.stringify(r.message.user));
-                localStorage.setItem("role", selectedRole);
+        localStorage.setItem("user", JSON.stringify(r.message.user));
+        localStorage.setItem("role", selectedRole);
 
-                window.location.href = "/dashboard";
-            } else {
-                alert(r.message.message || "Login Failed");
-            }
+        if(selectedRole === "mentor"){
+            window.location.href = "/mentor_dashboard";
         }
+        else if(selectedRole === "student"){
+            window.location.href = "/student_dashboard";
+        }
+        else if(selectedRole === "psychologist"){
+            window.location.href = "/psychologist_dashboard";
+        }
+
+    } else {
+        alert(r.message.message || "Login Failed");
+    }
+}
     });
 }
 </script>

@@ -1,0 +1,184 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<style>
+
+.dashboard-container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+}
+
+.card-box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom:25px;
+}
+
+.card-title{
+    font-size:20px;
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.profile-item{
+    margin-bottom:10px;
+}
+
+.meeting-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.meeting-table th,
+.meeting-table td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+</style>
+
+<div class="dashboard-container">
+
+<h2 class="mb-4">Mentor Dashboard</h2>
+
+<!-- Mentor Profile -->
+
+<div class="card-box">
+
+<div class="card-title">My Profile</div>
+
+<div id="profile">
+
+<p class="profile-item"><strong>Name:</strong> <span id="mentor_name"></span></p>
+
+<p class="profile-item"><strong>Email:</strong> <span id="mentor_email"></span></p>
+
+<p class="profile-item"><strong>Department:</strong> <span id="mentor_dept"></span></p>
+
+</div>
+
+</div>
+
+
+<!-- Upcoming Meetings -->
+
+<div class="card-box">
+
+<div class="card-title">Upcoming Meetings</div>
+
+<table class="meeting-table">
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Student</th>
+<th>Topic</th>
+</tr>
+</thead>
+
+<tbody id="upcoming_meetings"></tbody>
+
+</table>
+
+</div>
+
+
+<!-- Previous Meetings -->
+
+<div class="card-box">
+
+<div class="card-title">Previous Meetings</div>
+
+<table class="meeting-table">
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Student</th>
+<th>Remarks</th>
+</tr>
+</thead>
+
+<tbody id="previous_meetings"></tbody>
+
+</table>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+// Load mentor profile
+
+frappe.call({
+    method:"mentoring_system.api.get_mentor_profile",
+    callback:function(r){
+
+        let data = r.message;
+
+        document.getElementById("mentor_name").innerText = data.name
+        document.getElementById("mentor_email").innerText = data.email
+        document.getElementById("mentor_dept").innerText = data.department
+
+    }
+})
+
+
+// Load meeting data
+
+frappe.call({
+    method:"mentoring_system.api.get_meetings",
+    callback:function(r){
+
+        let meetings = r.message
+
+        let upcomingHTML = ""
+        let previousHTML = ""
+
+        let today = new Date()
+
+        meetings.forEach(m=>{
+
+            let meetingDate = new Date(m.date)
+
+            if(meetingDate >= today){
+
+                upcomingHTML += `
+                <tr>
+                    <td>${m.date}</td>
+                    <td>${m.student}</td>
+                    <td>${m.topic}</td>
+                </tr>
+                `
+
+            }else{
+
+                previousHTML += `
+                <tr>
+                    <td>${m.date}</td>
+                    <td>${m.student}</td>
+                    <td>${m.remarks}</td>
+                </tr>
+                `
+
+            }
+
+        })
+
+        document.getElementById("upcoming_meetings").innerHTML = upcomingHTML
+        document.getElementById("previous_meetings").innerHTML = previousHTML
+
+    }
+})
+
+</script>
+
+
+{% endblock %}
