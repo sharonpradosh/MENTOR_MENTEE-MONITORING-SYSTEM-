@@ -1,7 +1,7 @@
 app_name = "mentoring_system"
-app_title = "Mentoring System"
-app_publisher = "GEC Wayanad"
-app_description = "Mentoring platform for students"
+app_title = "Mentoring system"
+app_publisher = "Aleesha"
+app_description = "Mentoring students"
 app_email = "aleesha_23b026cs@gecwyd.ac.in"
 app_license = "mit"
 
@@ -15,7 +15,7 @@ app_license = "mit"
 # 	{
 # 		"name": "mentoring_system",
 # 		"logo": "/assets/mentoring_system/logo.png",
-# 		"title": "Mentoring System",
+# 		"title": "Mentoring system",
 # 		"route": "/mentoring_system",
 # 		"has_permission": "mentoring_system.api.permission.has_app_permission"
 # 	}

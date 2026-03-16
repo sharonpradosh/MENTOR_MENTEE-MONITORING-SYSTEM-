@@ -9,14 +9,10 @@
   "mentor_name",
   "email",
   "phone",
-  "department"
+  "department",
+  "message"
  ],
  "fields": [
-  {
-   "fieldname": "mentor_section",
-   "fieldtype": "Section Break",
-   "label": "Mentor"
-  },
   {
    "fieldname": "mentor_name",
    "fieldtype": "Data",
@@ -34,6 +30,17 @@
    "options": "CSE\nECE\nME\nEEE"
   },
   {
+   "fieldname": "message",
+   "fieldtype": "Table",
+   "label": "Message",
+   "options": "Message"
+  },
+  {
+   "fieldname": "mentor_section",
+   "fieldtype": "Section Break",
+   "label": "Mentor"
+  },
+  {
    "fieldname": "phone",
    "fieldtype": "Data",
    "label": "Phone"
@@ -42,7 +49,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-03 23:47:52.330352",
+ "modified": "2026-03-13 02:38:53.272979",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Mentor",
