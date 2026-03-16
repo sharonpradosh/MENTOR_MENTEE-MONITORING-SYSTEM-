@@ -2,7 +2,8 @@
 
 {% block page_content %}
 
-{% set student = frappe.get_doc("Student", "26o93h435d") %}
+{% set student_id = frappe.form_dict.name %}
+{% set student = frappe.get_doc("Student", student_id) if student_id else None %}
 
 
 <style>
@@ -132,7 +133,7 @@
 </div>
 
 </div>
-<button class="secondary-btn full-width" id="btn-edit-profile">
+<button class="primary-btn full-width" id="btn-edit-profile">
     <i class="ph ph-pencil-simple"></i> Edit Profile
 </button>
 
@@ -183,7 +184,7 @@
                         </section>
 						<section class="past-requests-widget widget-box">
     <div class="widget-header">
-        <h3>Past Requests</h3>
+        <h3>Past request</h3>
     </div>
 
     <ul class="request-list">
@@ -347,10 +348,10 @@ const performanceData = {{ perf | tojson }};
 
         <div class="report-action">
             <button 
-    class="primary-btn-small" 
-    id="btn-download-report" 
-    data-student="{{ student.name }}">
-    <i class="ph ph-download"></i> Download
+class="primary-btn-small" 
+id="btn-download-report" 
+data-student="{{ student.name }}">
+<i class="ph ph-download"></i> Download
 </button>
         </div>
 
@@ -376,7 +377,7 @@ const performanceData = {{ perf | tojson }};
             <form id="add-achievement-form" class="modal-form">
                 <div class="form-group">
                     <label for="ach-title">Achievement Title</label>
-                    <input type="text" id="ach-title" placeholder="e.g., Dean's List Winner" required>
+                    <input type="text" id="ach-title" placeholder="Achivements" required>
                 </div>
 
                 <div class="form-row">
@@ -437,12 +438,12 @@ const performanceData = {{ perf | tojson }};
             <button class="close-contact-modal"><i class="ph ph-x"></i></button>
         </div>
 
-        <form id="contact-mentor-form" class="modal-form">
+       <form id="contact-mentor-form" class="modal-form">
 
-            <!-- Hidden mentor docname for JS -->
-            <input type="hidden" id="mentor-docname" value="{{ student.mentor_name if student else '' }}">
+<input type="hidden" id="student-docname" value="{{ student.name }}">
 
-            <div class="form-group">
+<div class="form-group">
+
                 <label for="mentor-name">Mentor</label>
                 <input type="text"
                        id="mentor-name"
@@ -483,6 +484,8 @@ const performanceData = {{ perf | tojson }};
         </div>
 
         <form id="edit-profile-form" class="modal-form">
+        
+        <input type="hidden" id="student-docname" value="{{ student.name }}">
 
             <div class="form-group">
                 <label>Full Name</label>
@@ -494,11 +497,12 @@ const performanceData = {{ perf | tojson }};
                 <input type="email" id="edit-email" value="{{ student.email if student else '' }}" required>
             </div>
 
-            <div class="form-group">
-                <label>Department</label>
-                <input type="text" id="edit-department" value="{{ student.department if student else '' }}">
-            </div>
-
+          <div class="form-group">
+    <label>Department</label>
+    <select id="edit-department">
+        <option value="">Select Department</option>
+    </select>
+</div>
             <div class="form-group">
                 <label>Semester</label>
                 <input type="number" id="edit-semester" value="{{ student.semester if student else '' }}">

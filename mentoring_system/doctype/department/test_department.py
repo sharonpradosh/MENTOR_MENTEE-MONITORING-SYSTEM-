@@ -13,9 +13,9 @@ IGNORE_TEST_RECORD_DEPENDENCIES = []  # eg. ["User"]
 
 
 
-class IntegrationTestMentormeeting(IntegrationTestCase):
+class IntegrationTestDepartment(IntegrationTestCase):
 	"""
-	Integration tests for Mentormeeting.
+	Integration tests for Department.
 	Use this class for testing interactions between multiple components.
 	"""
 

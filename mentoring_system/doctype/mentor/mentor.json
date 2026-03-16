@@ -1,13 +1,14 @@
 {
  "actions": [],
  "allow_rename": 1,
- "creation": "2026-03-08 00:30:04.179631",
+ "creation": "2026-03-03 20:15:01.098992",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "mentor_section",
   "mentor_name",
   "email",
-  "phn_no",
+  "phone",
   "department",
   "message"
  ],
@@ -15,34 +16,40 @@
   {
    "fieldname": "mentor_name",
    "fieldtype": "Data",
-   "label": "mentor_name"
-  },
-  {
-   "fieldname": "phn_no",
-   "fieldtype": "Data",
-   "label": "phone"
+   "label": "Mentor_Name"
   },
   {
    "fieldname": "email",
    "fieldtype": "Data",
-   "label": "email"
+   "label": "Email"
   },
   {
    "fieldname": "department",
    "fieldtype": "Select",
-   "label": "department",
-   "options": "Computer science\nElectronics and communication\nElectrical and electronics\nMechanical engineering\nCivil engineering"
+   "label": "Department",
+   "options": "CSE\nECE\nME\nEEE"
   },
   {
    "fieldname": "message",
-   "fieldtype": "Text",
-   "label": "Message"
+   "fieldtype": "Table",
+   "label": "Message",
+   "options": "Message"
+  },
+  {
+   "fieldname": "mentor_section",
+   "fieldtype": "Section Break",
+   "label": "Mentor"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-10 01:28:50.189314",
+ "modified": "2026-03-13 02:38:53.272979",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Mentor",

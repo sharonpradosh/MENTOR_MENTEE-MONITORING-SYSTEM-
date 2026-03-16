@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 if (btnDownloadReport) {
     btnDownloadReport.addEventListener("click", function () {
         const student = this.dataset.student;
-        window.open(`/api/method/your_app.api.download_student_report?student=${encodeURIComponent(student)}`);
+        window.open(`/api/method/mentoring_system.api.download_student_report?student=${encodeURIComponent(student)}`);
     });
 }
     
@@ -156,22 +156,45 @@ if (examChartCanvas && typeof performanceData !== "undefined") {
     };
 
     if (achievementForm && achievementsTimeline) {
-        achievementForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+        achievementForm.addEventListener("submit", function(e){
 
-            const title = document.getElementById('ach-title').value.trim();
-            const date = document.getElementById('ach-date').value;
-            const type = document.getElementById('ach-type').value;
-            const desc = document.getElementById('ach-desc').value.trim();
+    e.preventDefault();
 
-            if (!title || !date || !type || !desc) return;
+    const student = document.getElementById("student-docname").value;
 
-            const timelineItem = document.createElement('div');
-            timelineItem.className = 'timeline-item';
+    const title = document.getElementById("ach-title").value.trim();
+    const date = document.getElementById("ach-date").value;
+    const desc = document.getElementById("ach-desc").value.trim();
+
+    if (!title || !date || !desc) return;
+
+    fetch("/api/method/mentoring_system.api.add_achievement", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-Frappe-CSRF-Token": frappe.csrf_token
+        },
+        body: JSON.stringify({
+            student: student,
+            title: title,
+            description: desc,
+            date: date
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.message.status === "success") {
+
+            const timelineItem = document.createElement("div");
+
+            timelineItem.className = "timeline-item";
+
             timelineItem.innerHTML = `
-                <div class="timeline-icon ${type}">
-                    <i class="${getAchievementIcon(type)}"></i>
+                <div class="timeline-icon trophy">
+                    <i class="ph-fill ph-trophy"></i>
                 </div>
+
                 <div class="timeline-content">
                     <div class="timeline-date">${formatDate(date)}</div>
                     <h4>${title}</h4>
@@ -180,9 +203,21 @@ if (examChartCanvas && typeof performanceData !== "undefined") {
             `;
 
             achievementsTimeline.prepend(timelineItem);
+
             achievementForm.reset();
             closeModal(achievementModal);
-        });
+
+            alert("Achievement added successfully");
+
+        }
+
+    })
+    .catch(err=>{
+        console.error(err);
+        alert("Error saving achievement");
+    });
+
+});
     }
 
     // ==========================================
@@ -209,33 +244,52 @@ if (examChartCanvas && typeof performanceData !== "undefined") {
 
     setupOverlayClose(skillModal);
 
-    if (skillForm && skillsList) {
-        skillForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+  if (skillForm && skillsList) {
 
-            const skillInput = document.getElementById('skill-name');
-            const skillName = skillInput.value.trim();
+    skillForm.addEventListener("submit", function(e){
 
-            if (!skillName) return;
+        e.preventDefault();
 
-            const existingSkills = [...skillsList.querySelectorAll('.skill-tag')].map(skill =>
-                skill.textContent.trim().toLowerCase()
-            );
+        const skillName = document.getElementById("skill-name").value.trim();
+        const student = document.getElementById("student-docname").value;
 
-            if (existingSkills.includes(skillName.toLowerCase())) {
-                alert('This skill already exists.');
-                return;
-            }
+        if (!skillName) return;
 
-            const skillTag = document.createElement('span');
-            skillTag.className = 'skill-tag';
+        fetch(`/api/method/mentoring_system.api.add_skill`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Frappe-CSRF-Token": frappe.csrf_token
+            },
+            body: JSON.stringify({
+                student: student,
+                skill: skillName
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            // Add skill visually
+            const skillTag = document.createElement("span");
+            skillTag.className = "skill-tag";
             skillTag.textContent = skillName;
 
             skillsList.appendChild(skillTag);
+
             skillForm.reset();
             closeModal(skillModal);
+
+            alert("Skill added successfully");
+
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Error saving skill");
         });
-    }
+
+    });
+
+}
 
     // ==========================================
     // Contact Mentor Modal
@@ -265,21 +319,51 @@ if (examChartCanvas && typeof performanceData !== "undefined") {
 
     setupOverlayClose(contactMentorModal);
 
-    if (contactMentorForm) {
-        contactMentorForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+if (contactMentorForm) {
 
-            const subject = document.getElementById('contact-subject').value.trim();
-            const message = document.getElementById('contact-message').value.trim();
+    contactMentorForm.addEventListener("submit", function(e){
 
-            if (!subject || !message) return;
+        e.preventDefault();
 
-            alert('Message sent successfully to the mentor.');
-            contactMentorForm.reset();
-            document.getElementById('mentor-name').value = 'Dr. John Smith';
-            closeModal(contactMentorModal);
+        const student = document.getElementById("student-docname").value;
+        const subject = document.getElementById("contact-subject").value.trim();
+        const message = document.getElementById("contact-message").value.trim();
+
+        if (!subject || !message) return;
+
+        fetch("/api/method/mentoring_system.api.add_message", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Frappe-CSRF-Token": frappe.csrf_token
+            },
+            body: JSON.stringify({
+                student: student,
+                subject: subject,
+                message: message
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            if (data.message.status === "success") {
+
+                alert("Message sent successfully");
+
+                contactMentorForm.reset();
+                closeModal(contactMentorModal);
+
+            }
+
+        })
+        .catch(err=>{
+            console.error(err);
+            alert("Error sending message");
         });
-    }
+
+    });
+
+}
 
     // ==========================================
     // ESC Key Close for All Modals
@@ -291,9 +375,58 @@ if (examChartCanvas && typeof performanceData !== "undefined") {
             closeModal(contactMentorModal);
         }
     });
-    // ==========================================
+    
+    
+    
+    document.getElementById("btn-download-report").addEventListener("click", function () {
+
+    const student = this.dataset.student;
+
+    window.open(
+        `/api/method/mentoring_system.api.download_student_report?student=${student}`
+    );
+
+});
+
+
+
+// ==========================================
 // Edit Profile Modal
 // ==========================================
+
+function loadDepartments() {
+
+    frappe.call({
+        method: "frappe.client.get_list",
+        args: {
+            doctype: "Department",
+            fields: ["name"],
+            limit_page_length: 0
+        },
+        callback: function(r) {
+
+            if (r.message) {
+
+                let select = document.getElementById("edit-department");
+
+                select.innerHTML = '<option value="">Select Department</option>';
+
+                r.message.forEach(function(dept) {
+
+                    let option = document.createElement("option");
+                    option.value = dept.name;
+                    option.text = dept.name;
+
+                    select.appendChild(option);
+
+                });
+
+            }
+
+        }
+    });
+
+}
 
 const editProfileBtn = document.getElementById("btn-edit-profile");
 const editProfileModal = document.getElementById("edit-profile-modal");
@@ -305,7 +438,11 @@ const editForm = document.getElementById("edit-profile-form");
 
 if (editProfileBtn) {
     editProfileBtn.addEventListener("click", () => {
+
+        loadDepartments();   // load dropdown
+
         editProfileModal.classList.add("active");
+
     });
 }
 
@@ -323,25 +460,34 @@ if (cancelEditBtn) {
 
 // Save Profile Changes
 if (editForm) {
+
     editForm.addEventListener("submit", function (e) {
 
         e.preventDefault();
 
+        const docname = document.getElementById("student-docname").value;
+
         const name = document.getElementById("edit-name").value;
         const email = document.getElementById("edit-email").value;
-        const docname = document.getElementById("student-docname").value;
+        const department = document.getElementById("edit-department").value;
+        const semester = document.getElementById("edit-semester").value;
+        const phone = document.getElementById("edit-phone").value;
 
         fetch('/api/method/frappe.client.set_value', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'X-Frappe-CSRF-Token': frappe.csrf_token
             },
             body: JSON.stringify({
                 doctype: "Student",
                 name: docname,
                 fieldname: {
                     student_name: name,
-                    email: email
+                    email: email,
+                    department: department,
+                    semester: semester,
+                    phone: phone
                 }
             })
         })
@@ -350,13 +496,34 @@ if (editForm) {
 
             if (data.message) {
 
-                // Update UI
+                // Update UI instantly
                 document.querySelector(".profile-name").textContent = name;
-                document.querySelector("#edit-email").value = email;
+
+                document.querySelector(".profile-details-list").innerHTML = `
+                    <div class="detail-item">
+                        <i class="ph ph-envelope-simple"></i>
+                        <span>${email}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="ph ph-graduation-cap"></i>
+                        <span>${department}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="ph ph-book-open"></i>
+                        <span>Semester: ${semester}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="ph ph-phone"></i>
+                        <span>${phone}</span>
+                    </div>
+                `;
 
                 editProfileModal.classList.remove("active");
 
-                alert("Profile updated successfully!");
+                alert("Student profile updated successfully!");
 
             }
 
@@ -367,7 +534,8 @@ if (editForm) {
         });
 
     });
-    }
+
+}
     
 document.getElementById("searchInput").addEventListener("keyup", function() {
 

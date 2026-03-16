@@ -8,13 +8,12 @@
   "student_name",
   "email",
   "department",
-  "course",
+  "semester",
   "enrollment_date",
   "phone",
   "mentor_name",
   "mentor_email",
   "mentor_phone",
-  "subject",
   "message",
   "request",
   "achievements",
@@ -65,20 +64,10 @@
    "label": "mentor_phone"
   },
   {
-   "fieldname": "subject",
-   "fieldtype": "Data",
-   "label": "subject"
-  },
-  {
    "fieldname": "message",
-   "fieldtype": "Small Text",
-   "label": "Message"
-  },
-  {
-   "fieldname": "course",
-   "fieldtype": "Select",
-   "label": "semester",
-   "options": "1\n2\n3\n4\n5\n6\n7\n8"
+   "fieldtype": "Table",
+   "label": "Message",
+   "options": "Message"
   },
   {
    "fieldname": "request",
@@ -109,12 +98,18 @@
    "fieldtype": "Table",
    "label": "performance",
    "options": "student_exam_performance"
+  },
+  {
+   "fieldname": "semester",
+   "fieldtype": "Select",
+   "label": "semester",
+   "options": "1\n2\n3\n4\n5\n6\n7\n8"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-12 20:15:33.203912",
+ "modified": "2026-03-13 03:00:26.015952",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Student",
