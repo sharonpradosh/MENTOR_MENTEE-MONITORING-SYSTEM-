@@ -115,9 +115,7 @@ jobs:
       - name: Install
         working-directory: /home/runner/frappe-bench
         run: |
-          export UV_SYSTEM_PYTHON=1
           bench get-app mentoring_system $GITHUB_WORKSPACE
-          bench setup requirements --dev
           bench new-site --db-root-password root --admin-password admin test_site
           bench --site test_site install-app mentoring_system
           bench build
