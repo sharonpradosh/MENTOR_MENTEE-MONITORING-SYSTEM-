@@ -4,6 +4,9 @@ name: CI
 on:
   push:
     branches:
+      - main
+      - master
+      - student_page
       - develop
   pull_request:
 
