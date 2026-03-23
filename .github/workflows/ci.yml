@@ -108,11 +108,11 @@ jobs:
       - name: Install uv
         run: pip install uv
 
-      - name: Disable uv
-        run: echo "export UV_SYSTEM_PYTHON=1" >> $GITHUB_ENV
-
       - name: Fix click version
-        run: pip install click==8.0.4
+        run: pip install click==8.1.7
+
+      - name: Disable uv
+        run: echo "UV_USE_PIP=1" >> $GITHUB_ENV
 
       - name: Setup
         run: |
