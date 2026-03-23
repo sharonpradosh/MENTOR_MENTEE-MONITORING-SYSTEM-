@@ -118,20 +118,19 @@ jobs:
           ls -la /home/runner
          
       - name: Install
-        working-directory: /home/runner/frappe-bench
-        env:
-          CI: "true"
         run: |
-          cd frappe-bench || (echo "frappe-bench not found" && exit 1)
+          cd /home/runner/frappe-bench
           bench get-app mentoring_system $GITHUB_WORKSPACE
           yes | bench new-site --db-root-password root --admin-password admin test_site
           yes | bench --site test_site install-app mentoring_system
           bench build
+        env:
+          CI: "true"
        
 
       - name: Run Tests
-        working-directory: /home/runner/frappe-bench
         run: |
+          cd /home/runner/frappe-bench
           bench --site test_site set-config allow_tests true
           bench --site test_site run-tests --app mentoring_system
         env:
