@@ -108,6 +108,8 @@ jobs:
         run: pip install click==8.0.4
       
       - name: Setup
+        env:
+          CI: "true"
         run: |
           export UV_SYSTEM_PYTHON=1
           pip install frappe-bench==5.17.0
@@ -117,13 +119,14 @@ jobs:
           
       - name: Install
         working-directory: /home/runner/frappe-bench
+        env:
+          CI: "true"
         run: |
           bench get-app mentoring_system $GITHUB_WORKSPACE
           bench new-site --db-root-password root --admin-password admin test_site
           bench --site test_site install-app mentoring_system
           bench build
-        env:
-          CI: 'Yes'
+       
 
       - name: Run Tests
         working-directory: /home/runner/frappe-bench
