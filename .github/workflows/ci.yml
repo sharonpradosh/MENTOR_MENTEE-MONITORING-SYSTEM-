@@ -104,3 +104,10 @@ jobs:
           bench --site test_site run-tests --app mentoring_system
         env:
           TYPE: server
+
+      - name: Install Robot Framework
+        run: pip install robotframework
+
+      - name: Run Robot Tests
+        working-directory: /home/runner/frappe-bench/apps/mentoring_system/mentoring_system/www
+        run: robot .
