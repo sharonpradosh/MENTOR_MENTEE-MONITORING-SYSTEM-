@@ -108,15 +108,18 @@ jobs:
       - name: Install uv
         run: pip install uv
 
+      - name: Remove uv (force disable)
+        run: pip uninstall -y uv || true
+
       - name: Fix click version
         run: pip install click==8.1.7
 
-      - name: Disable uv
-        run: echo "UV_USE_PIP=1" >> $GITHUB_ENV
+      
 
       - name: Setup
         run: |
-          pip install frappe-bench
+          pip install "frappe-bench<5.20"
+          pip install click==8.1.7
           bench init --skip-redis-config-generation --skip-assets --python "$(which python)" frappe-bench
           mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'"
           mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
