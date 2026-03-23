@@ -119,14 +119,16 @@ jobs:
           CI: "true"
         run: |
           pip install frappe-bench==5.17.0 click==8.0.4
-          
-          echo "Cleaning old bench if exists..."
+      
+          echo "Removing old bench..."
           rm -rf frappe-bench
       
-          echo "Initializing bench..."
+          echo "Running bench init..."
           yes | bench init frappe-bench --skip-assets --skip-redis-config-generation
       
-          echo "Verify folder:"
+          echo "EXIT CODE: $?"
+      
+          echo "Listing files:"
           ls -la
           
       - name: Install App
