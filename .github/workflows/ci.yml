@@ -112,10 +112,10 @@ jobs:
           CI: "true"
         run: |
           pip install frappe-bench==5.17.0
+          mkdir -p /home/runner
           yes | bench init --skip-redis-config-generation --skip-assets --python "$(which python)" /home/runner/frappe-bench
-          mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'"
-          mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
-          
+          ls /home/runner
+         
       - name: Install
         working-directory: /home/runner/frappe-bench
         env:
