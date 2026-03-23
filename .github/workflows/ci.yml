@@ -113,30 +113,23 @@ jobs:
 
       - name: Fix click version
         run: pip install click==8.0.4
-        
-      - name: Setup Frappe Bench
-        env:
-          CI: "true"
+
+      - name: Setup
         run: |
-          pip install frappe-bench==5.17.0 click==8.0.4
-      
-          echo "Removing old bench..."
-          rm -rf frappe-bench
-      
-          echo "Running bench init..."
-          yes | bench init frappe-bench --skip-assets --skip-redis-config-generation
-      
-          echo "EXIT CODE: $?"
-      
-          echo "Listing files:"
-          ls -la
-          
-      - name: Install App
+          pip install frappe-bench
+          bench init --skip-redis-config-generation --skip-assets --python "$(which python)" frappe-bench
+          mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'"
+          mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
+
+      - name: Install
+        working-directory: ./frappe-bench
         run: |
-          cd frappe-bench
           bench get-app mentoring_system $GITHUB_WORKSPACE
-          yes | bench new-site test_site --admin-password admin --db-root-password root --force
+          bench setup requirements --dev
+          bench new-site --db-root-password root --admin-password admin test_site
           bench --site test_site install-app mentoring_system
+          bench build
+      
 
       - name: Run Tests
         run: |
