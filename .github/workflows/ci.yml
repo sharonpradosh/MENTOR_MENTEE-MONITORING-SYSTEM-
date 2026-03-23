@@ -133,7 +133,7 @@ jobs:
         run: |
           cd frappe-bench
           bench get-app mentoring_system $GITHUB_WORKSPACE
-          bench new-site test_site --admin-password admin --db-root-password root --force
+          yes | bench new-site test_site --admin-password admin --db-root-password root --force
           bench --site test_site install-app mentoring_system
 
       - name: Run Tests
