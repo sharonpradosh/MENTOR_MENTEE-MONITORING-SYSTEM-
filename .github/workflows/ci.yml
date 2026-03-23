@@ -113,11 +113,22 @@ jobs:
 
       - name: Fix click version
         run: pip install click==8.0.4
+        
       - name: Setup Frappe Bench
+        env:
+          CI: "true"
         run: |
-            pip install frappe-bench==5.17.0 click==8.0.4
-            bench init frappe-bench --skip-assets --skip-redis-config-generation
-
+          pip install frappe-bench==5.17.0 click==8.0.4
+          
+          echo "Cleaning old bench if exists..."
+          rm -rf frappe-bench
+      
+          echo "Initializing bench..."
+          yes | bench init frappe-bench --skip-assets --skip-redis-config-generation
+      
+          echo "Verify folder:"
+          ls -la
+          
       - name: Install App
         run: |
           cd frappe-bench
