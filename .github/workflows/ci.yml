@@ -123,8 +123,8 @@ jobs:
           CI: "true"
         run: |
           bench get-app mentoring_system $GITHUB_WORKSPACE
-          bench new-site --db-root-password root --admin-password admin test_site
-          bench --site test_site install-app mentoring_system
+          yes | bench new-site --db-root-password root --admin-password admin test_site
+          yes | bench --site test_site install-app mentoring_system
           bench build
        
 
