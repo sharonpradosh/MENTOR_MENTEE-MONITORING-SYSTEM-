@@ -118,6 +118,11 @@ jobs:
           pip install "frappe-bench<5.20"
           pip install click==8.1.7
           bench init --skip-redis-config-generation --skip-assets --python "$(which python)" frappe-bench
+
+      - name: Setup
+        run: |
+          pip install frappe-bench==5.29.1
+          bench init --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
           mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'"
           mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
 
@@ -139,3 +144,14 @@ jobs:
       
 
       
+          bench --site test_site set-config allow_tests true
+          bench --site test_site run-tests --app mentoring_system
+        env:
+          TYPE: server
+
+      - name: Install Robot Framework
+        run: pip install robotframework
+
+      - name: Run Robot Tests
+        working-directory: /home/runner/frappe-bench/apps/mentoring_system/mentoring_system/www
+        run: robot .
