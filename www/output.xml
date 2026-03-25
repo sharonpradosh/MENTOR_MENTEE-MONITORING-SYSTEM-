@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.3 on linux)" generated="2026-03-25T11:50:18.124923" rpa="false" schemaversion="5">
+<suite id="s1" name="Integration" source="/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/integration.robot">
+<kw name="Open The Browser" type="SETUP">
+<msg time="2026-03-25T11:50:18.285971" level="FAIL">User keyword cannot be empty.</msg>
+<status status="FAIL" start="2026-03-25T11:50:18.285808" elapsed="0.000246">User keyword cannot be empty.</status>
+</kw>
+<test id="s1-t1" name="Student Login" line="43">
+<msg time="2026-03-25T11:50:18.293331" level="INFO">Starting Browser process /home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js using at 127.0.0.1:57965</msg>
+<status status="FAIL" start="2026-03-25T11:50:18.286178" elapsed="0.000407">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t2" name="Login User" line="44">
+<status status="FAIL" start="2026-03-25T11:50:18.943644" elapsed="0.003129">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t3" name="Page Should Contain" line="45">
+<status status="FAIL" start="2026-03-25T11:50:18.958624" elapsed="0.004590">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t4" name="Mentor Login" line="47">
+<status status="FAIL" start="2026-03-25T11:50:18.994168" elapsed="0.005277">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t5" name="Login User" line="48">
+<status status="FAIL" start="2026-03-25T11:50:19.007271" elapsed="0.003121">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t6" name="Page Should Contain" line="49">
+<status status="FAIL" start="2026-03-25T11:50:19.018882" elapsed="0.004117">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t7" name="Psychologist Login" line="51">
+<status status="FAIL" start="2026-03-25T11:50:19.029113" elapsed="0.012240">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t8" name="Login User" line="52">
+<status status="FAIL" start="2026-03-25T11:50:19.049624" elapsed="0.003488">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t9" name="Page Should Contain" line="53">
+<status status="FAIL" start="2026-03-25T11:50:19.059058" elapsed="0.002985">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t10" name="Admin Login" line="55">
+<status status="FAIL" start="2026-03-25T11:50:19.070688" elapsed="0.004789">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t11" name="Login User" line="56">
+<status status="FAIL" start="2026-03-25T11:50:19.086221" elapsed="0.003603">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t12" name="Page Should Contain" line="57">
+<status status="FAIL" start="2026-03-25T11:50:19.096414" elapsed="0.003442">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t13" name="Invalid Login" line="59">
+<status status="FAIL" start="2026-03-25T11:50:19.105751" elapsed="0.002830">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t14" name="Login User" line="60">
+<status status="FAIL" start="2026-03-25T11:50:19.117406" elapsed="0.004668">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t15" name="Page Should Contain" line="61">
+<status status="FAIL" start="2026-03-25T11:50:19.128278" elapsed="0.004624">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t16" name="Wrong Password" line="63">
+<status status="FAIL" start="2026-03-25T11:50:19.140048" elapsed="0.003040">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t17" name="Login User" line="64">
+<status status="FAIL" start="2026-03-25T11:50:19.151789" elapsed="0.004424">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<test id="s1-t18" name="Page Should Contain" line="65">
+<status status="FAIL" start="2026-03-25T11:50:19.163038" elapsed="0.004241">Parent suite setup failed:
+User keyword cannot be empty.</status>
+</test>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-03-25T11:50:19.179720" level="INFO">No browser open, doing nothing</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-25T11:50:19.174800" elapsed="0.005316"/>
+</kw>
+<status status="FAIL" start="2026-03-25T11:50:18.126275" elapsed="1.054255">Suite setup failed:
+User keyword cannot be empty.</status>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="18" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Integration" id="s1" pass="0" fail="18" skip="0">Integration</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-03-25T11:50:18.122016" level="ERROR">Error in file '/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/integration.robot' on line 36: Creating keyword 'Go To Login Page' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2026-03-25T11:50:18.122166" level="ERROR">Error in file '/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/integration.robot' on line 38: Creating keyword 'Fill Text' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2026-03-25T11:50:18.122283" level="ERROR">Error in file '/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/integration.robot' on line 40: Creating keyword 'Sleep' failed: Keyword with same name defined multiple times.</msg>
+<msg time="2026-03-25T11:50:19.007362" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.018989" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.049717" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.059127" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.086314" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.096549" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.117740" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.128382" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.151895" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
+<msg time="2026-03-25T11:50:19.163123" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
+</errors>
+</robot>

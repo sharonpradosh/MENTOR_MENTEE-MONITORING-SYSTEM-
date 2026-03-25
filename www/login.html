@@ -1,0 +1,97 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mentoring System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card glass">
+            <h1 class="auth-title">Mentoring System</h1>
+            <p class="auth-subtitle">Login to access your dashboard</p>
+
+            <div class="form-group">
+    <label for="email">Email Address</label>
+    <input type="email" id="email" class="form-control" placeholder="mentor@system.com" required>
+</div>
+
+<div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+</div>
+
+<button onclick="login()" class="btn btn-primary">Sign In</button>
+
+            <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                Demo accounts:<br>
+                mentor@system.com | student1@system.com | psych@system.com
+            </div>
+        </div>
+    </div>
+
+   <script>
+function login() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    fetch("/api/method/mentoring_system.api.login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-Frappe-CSRF-Token": frappe.csrf_token
+        },
+        body: JSON.stringify({
+            email: email,
+            password: password
+        })
+    })
+    .then(res => res.json())
+    .then(res => {
+        console.log(res);
+
+        if (!res.message) {
+            alert("Error: " + (res.exc || "Unknown error"));
+            return;
+        }
+
+        const data = res.message;
+
+       if (data.success) {
+    alert("Login successful");
+
+    // 🚀 Redirect based on role
+    if (data.role === "Mentor") {
+        window.location.href = `/mentor_dashboard?name=${encodeURIComponent(data.name)}`;
+    } 
+    else if (data.role === "Student") {
+        window.location.href = `/student1?name=${encodeURIComponent(data.name)}`;
+    } 
+    else if (data.role === "Psychologist") {
+        window.location.href = `/psychologist_dashboard?name=${encodeURIComponent(data.name)}`;
+    } 
+    else if (data.role === "Admin") {   // ✅ ADD THIS
+        window.location.href = `/dashboard?name=${encodeURIComponent(data.name)}&role=Admin`;
+    } 
+    else {
+        window.location.href = "/"; // fallback
+    }
+
+} else {
+    alert(data.message || "Login failed");
+}
+    })
+    .catch(err => console.error(err));
+}
+</script>   
+</body>
+
+</html>
+
+{% endblock %}

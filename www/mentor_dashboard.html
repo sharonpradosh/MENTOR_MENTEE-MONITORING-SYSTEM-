@@ -1,0 +1,1071 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+{% set mentor_id = frappe.form_dict.get("name") %}
+{% set mentor = frappe.get_doc("Mentor", mentor_id) if mentor_id else None %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mentor Dashboard </title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=swap" rel="stylesheet"/>
+<script>tailwind.config={darkMode:"class",theme:{extend:{colors:{primary:"#207fdf","bg-light":"#f6f7f8"},fontFamily:{display:["Inter"]}}}}</script>
+<style>
+body{font-family:'Inter',sans-serif;scroll-behavior:smooth;}
+.msym{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+.tab-content{display:block; scroll-margin-top: 5rem;}
+.modal-bg{display:none;}.modal-bg.open{display:flex;}
+.drawer{transform:translateX(100%);transition:transform .3s ease;}
+.drawer.open{transform:translateX(0);}
+/* Professional Badges */
+.badge-prof{padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.025em;border:1px solid transparent;}
+.badge-scheduled{background:#eff6ff;color:#1d4ed8;border-color:#dbeafe;}
+.badge-completed{background:#f0fdf4;color:#15803d;border-color:#dcfce7;}
+.badge-cancelled{background:#fef2f2;color:#b91c1c;border-color:#fee2e2;}
+/* Timeline */
+.timeline-line{position:absolute;left:20px;top:0;bottom:0;width:2px;background:#e2e8f0;z-index:0;}
+.timeline-item{position:relative;padding-left:48px;margin-bottom:24px;}
+.timeline-dot{position:absolute;left:13px;top:4px;width:16px;height:16px;border-radius:50%;border:3px solid #fff;z-index:1;box-shadow:0 0 0 2px #e2e8f0;}
+.timeline-dot.upcoming{background:#207fdf;box-shadow:0 0 0 2px #bfdbfe;}
+.timeline-dot.past{background:#94a3b8;}
+/* Card Professionalism */
+.meet-card-prof{background:#fff;border:1px solid #f1f5f9;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,0.02);transition:all 0.2s ease;}
+.meet-card-prof:hover{box-shadow:0 10px 15px -3px rgba(0,0,0,0.05);transform:translateY(-2px);border-color:#e2e8f0;}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+</style>
+</head>
+<body class="bg-[#f6f7f8] text-slate-900 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Main -->
+<main class="flex-1 flex flex-col overflow-hidden">
+  <!-- Header -->
+  <header class="h-14 bg-white border-b border-slate-100 px-6 flex items-center justify-between flex-shrink-0">
+    <h2 id="page-title" class="font-bold text-slate-800">Mentor Dashboard</h2>
+    <div class="flex items-center gap-4">
+      <button onclick="openSchedule()" class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:bg-blue-600 transition-colors">
+        <span class="material-symbols-outlined msym text-base">add</span>Schedule Meeting
+      </button>
+      <button onclick="openReportUpload()" class="flex items-center gap-2 bg-purple-600 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:bg-purple-700 transition-colors">
+        <span class="material-symbols-outlined msym text-base">upload_file</span>Send Report
+      </button>
+      <!-- Profile -->
+      <div class="flex items-center gap-2 pl-4 border-l border-slate-100 cursor-pointer" onclick="document.getElementById('pmenu').classList.toggle('hidden')">
+        <div id="hdr-avatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center text-white font-bold text-sm">M</div>
+        <div class="text-right hidden sm:block">
+          <p id="hdr-name" class="text-xs font-semibold">Mentor</p>
+          <p id="hdr-dept" class="text-xs text-primary">—</p>
+        </div>
+        <span class="material-symbols-outlined msym text-slate-400 text-base">expand_more</span>
+        <div id="pmenu" class="hidden absolute top-14 right-4 bg-white rounded-2xl shadow-xl border border-slate-100 w-72 z-50 overflow-hidden text-left">
+          <div class="bg-gradient-to-br from-primary to-blue-700 p-5 text-white">
+            <div class="flex items-center gap-3 mb-3">
+              <div id="pm-avatar" class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-xl font-black">M</div>
+              <div>
+                <p id="pm-name" class="font-bold text-sm">Dr. Mentor</p>
+                <p id="pm-email" class="text-xs text-white/70">mentor@college.edu</p>
+              </div>
+            </div>
+            <div class="space-y-1 text-xs text-white/80 border-t border-white/10 pt-3">
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">school</span> <span id="pm-dept">Department</span></p>
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">psychology</span> <span id="pm-expertise">Expertise</span></p>
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">history_edu</span> <span id="pm-exp">X Years Exp</span></p>
+              <p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">call</span> <span id="pm-phone">Phone</span></p>
+            </div>
+          </div>
+          <div class="p-4 bg-slate-50 border-b border-slate-100">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">About Me</p>
+            <p id="pm-bio" class="text-xs text-slate-600 italic leading-relaxed line-clamp-3">—</p>
+          </div>
+          <div class="p-2">
+            <a href="/login" class="flex items-center gap-2 px-3 py-2 text-sm text-red-500 hover:bg-red-50 rounded-lg font-semibold transition-colors">
+              <span class="material-symbols-outlined msym text-sm">logout</span>Sign Out
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="flex-1 overflow-y-auto p-6 space-y-6 relative">
+    <!-- ===== DASHBOARD ===== -->
+    <div id="section-dashboard" class="tab-content active space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-2xl font-black">Welcome, <span id="welcome-name">Mentor</span>!</h3>
+          <p class="text-slate-400 text-sm italic mt-1">"A mentor is someone who sees more talent in you than you see in yourself."</p>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="flex justify-between items-start mb-3">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide">Students</p>
+            <span class="material-symbols-outlined msym text-primary bg-blue-50 p-1.5 rounded-lg text-sm">group</span>
+          </div>
+          <p class="text-3xl font-black" id="st-students">—</p>
+          <p class="text-xs text-slate-400 mt-1">total mentees</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="flex justify-between items-start mb-3">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide">At Risk</p>
+            <span class="material-symbols-outlined msym text-red-500 bg-red-50 p-1.5 rounded-lg text-sm">warning</span>
+          </div>
+          <p class="text-3xl font-black text-red-500" id="st-atrisk">—</p>
+          <p class="text-xs text-slate-400 mt-1">low marks</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="flex justify-between items-start mb-3">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide">Completed</p>
+            <span class="material-symbols-outlined msym text-green-500 bg-green-50 p-1.5 rounded-lg text-sm">done_all</span>
+          </div>
+          <p class="text-3xl font-black text-green-500" id="st-completed">—</p>
+          <p class="text-xs text-slate-400 mt-1">meetings done</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="flex justify-between items-start mb-3">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide">Upcoming</p>
+            <span class="material-symbols-outlined msym text-orange-500 bg-orange-50 p-1.5 rounded-lg text-sm">pending_actions</span>
+          </div>
+          <p class="text-3xl font-black text-orange-500" id="st-upcoming">—</p>
+          <p class="text-xs text-slate-400 mt-1">scheduled</p>
+        </div>
+      </div>
+      <!-- At-Risk list on dashboard -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="font-bold">⚠️ At-Risk Students</h4>
+            <a href="#" onclick="nav('students')" class="text-primary text-xs font-semibold">View All →</a>
+          </div>
+          <div id="dash-atrisk" class="space-y-2"><p class="text-slate-400 text-sm">Loading...</p></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="font-bold">📅 Recent Meetings</h4>
+            <a href="#" onclick="nav('meetings')" class="text-primary text-xs font-semibold">View All →</a>
+          </div>
+          <div id="dash-meetings" class="space-y-2"><p class="text-slate-400 text-sm">Loading...</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- ===== STUDENTS ===== -->
+    <div id="section-students" class="tab-content space-y-4 pt-10 border-t border-slate-200">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-black">My Students</h3>
+          <p class="text-slate-400 text-sm">Click a student to view their marks &amp; meetings</p>
+        </div>
+        <div class="relative">
+          <span class="material-symbols-outlined msym absolute left-3 top-2.5 text-slate-400 text-sm">search</span>
+          <input id="s-search" onkeyup="filterStudents()" type="text" placeholder="Search..." class="pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 w-48"/>
+        </div>
+      </div>
+      <!-- Filter tabs -->
+      <div class="flex gap-2">
+        <button onclick="setFilter('all')" id="f-all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-primary text-white">All</button>
+        <button onclick="setFilter('risk')" id="f-risk" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-red-200 text-red-500">⚠️ At Risk</button>
+        <button onclick="setFilter('ok')" id="f-ok" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-green-200 text-green-600">✓ On Track</button>
+      </div>
+      <div id="students-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <p class="text-slate-400 col-span-3">Loading students...</p>
+      </div>
+    </div>
+    <!-- ===== MEETINGS ===== -->
+    <div id="section-meetings" class="tab-content space-y-4 pt-10 border-t border-slate-200">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-black">Meetings</h3>
+          <p class="text-slate-400 text-sm">All scheduled and completed sessions</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openReportUpload()" class="flex items-center gap-2 bg-purple-50 text-purple-600 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-purple-100 border border-purple-100 transition-colors">
+            <span class="material-symbols-outlined msym text-base">upload_file</span>Send Report
+          </button>
+          <button onclick="openSchedule()" class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-xl text-sm font-semibold">
+            <span class="material-symbols-outlined msym text-base">add</span>New
+          </button>
+        </div>
+      </div>
+      <div id="meetings-list" class="space-y-3"><p class="text-slate-400">Loading...</p></div>
+    </div>
+  </div><!-- end scroll area -->
+</main>
+</div>
+<!-- ===== STUDENT DETAIL DRAWER ===== -->
+<div id="drawer-overlay" onclick="closeDrawer()" class="fixed inset-0 bg-black/40 z-40 hidden"></div>
+<div id="student-drawer" class="drawer fixed right-0 top-0 h-full w-full max-w-2xl bg-white shadow-2xl z-50 flex flex-col overflow-hidden">
+  <div class="bg-gradient-to-br from-primary to-blue-700 p-6 text-white flex-shrink-0">
+    <div class="flex items-start justify-between">
+      <div class="flex items-center gap-4">
+        <div id="dr-avatar" class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl font-black">?</div>
+        <div>
+          <h2 id="dr-name" class="text-xl font-black">Student</h2>
+          <p id="dr-course" class="text-white/80 text-sm mt-0.5"></p>
+          <p id="dr-dept" class="text-white/60 text-xs"></p>
+        </div>
+      </div>
+      <button onclick="closeDrawer()" class="text-white/70 hover:text-white p-1">
+        <span class="material-symbols-outlined msym">close</span>
+      </button>
+    </div>
+    <!-- Mini stats -->
+    <div class="grid grid-cols-4 gap-3 mt-5">
+      <div class="bg-white/10 rounded-xl p-3 text-center">
+        <p id="dr-total" class="text-2xl font-black">—</p>
+        <p class="text-xs text-white/70 mt-0.5">Meetings</p>
+      </div>
+      <div class="bg-white/10 rounded-xl p-3 text-center">
+        <p id="dr-done" class="text-2xl font-black text-green-300">—</p>
+        <p class="text-xs text-white/70 mt-0.5">Completed</p>
+      </div>
+      <div class="bg-white/10 rounded-xl p-3 text-center">
+        <p id="dr-upcoming" class="text-2xl font-black text-yellow-300">—</p>
+        <p class="text-xs text-white/70 mt-0.5">Upcoming</p>
+      </div>
+      <div class="bg-white/10 rounded-xl p-3 text-center">
+        <p id="dr-cgpa" class="text-2xl font-black">—</p>
+        <p class="text-xs text-white/70 mt-0.5">CGPA</p>
+      </div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto p-6 space-y-6">
+    <!-- Contact -->
+    <div class="flex items-center gap-4 flex-wrap">
+      <a id="dr-email-link" href="#" class="flex items-center gap-2 px-4 py-2 bg-blue-50 text-primary rounded-xl text-sm font-semibold hover:bg-blue-100 transition-colors">
+        <span class="material-symbols-outlined msym text-base">mail</span><span id="dr-email">—</span>
+      </a>
+      <span id="dr-phone-el" class="flex items-center gap-2 px-4 py-2 bg-slate-50 text-slate-600 rounded-xl text-sm font-semibold">
+        <span class="material-symbols-outlined msym text-base">phone</span><span id="dr-phone">—</span>
+      </span>
+      <button onclick="scheduleForCurrent()" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-blue-600 transition-colors">
+        <span class="material-symbols-outlined msym text-base">calendar_add_on</span>Schedule Meeting
+      </button>
+      <button onclick="openReportUploadForCurrent()" class="flex items-center gap-2 px-4 py-2 bg-purple-50 text-purple-600 border border-purple-100 rounded-xl text-sm font-semibold hover:bg-purple-100 transition-colors">
+        <span class="material-symbols-outlined msym text-base">upload_file</span>Send Report
+      </button>
+    </div>
+    <!-- MARKS TABLE -->
+    <div>
+      <h4 class="font-bold text-base mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined msym text-primary text-base">grade</span>Academic Marks
+        <span id="dr-atrisk-badge" class="hidden text-xs px-2 py-0.5 rounded-full font-bold"></span>
+      </h4>
+      <div id="marks-container">
+        <p class="text-slate-400 text-sm">No marks recorded yet.</p>
+      </div>
+    </div>
+    <!-- MEETINGS HISTORY -->
+    <div>
+      <h4 class="font-bold text-base mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined msym text-primary text-base">event</span>Meeting History
+      </h4>
+      <div id="dr-meetings-list" class="space-y-2">
+        <p class="text-slate-400 text-sm">No meetings yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== SCHEDULE MODAL ===== -->
+<div id="schedule-modal" class="modal-bg fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div class="bg-primary p-6 text-white flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+          <span class="material-symbols-outlined msym">event_available</span>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-xl leading-tight">Schedule New Meeting</h3>
+          <p class="text-blue-100 text-xs mt-0.5">Set up a session with your mentee</p>
+        </div>
+      </div>
+      <button onclick="closeSchedule()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+        <span class="material-symbols-outlined msym">close</span>
+      </button>
+    </div>
+    <form id="meet-form" onsubmit="submitMeeting(event)" class="p-8 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="md:col-span-2">
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Student Selection</label>
+          <select id="m-student" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all appearance-none cursor-pointer"></select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Psychologist (Optional Referral)</label>
+          <select id="m-psychologist" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all appearance-none cursor-pointer"></select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Meeting Date</label>
+          <input id="m-date" type="date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all"/>
+        </div>
+        <div>
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Proposed Time</label>
+          <input id="m-time" type="time" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Meeting Type</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="m-type-radio" value="Academic Review" checked class="hidden peer"/>
+              <div class="text-center py-2 px-3 border border-slate-200 rounded-xl text-xs font-semibold peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-all">Academic</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="m-type-radio" value="Progress Check" class="hidden peer"/>
+              <div class="text-center py-2 px-3 border border-slate-200 rounded-xl text-xs font-semibold peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-all">Progress</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="m-type-radio" value="Career Guidance" class="hidden peer"/>
+              <div class="text-center py-2 px-3 border border-slate-200 rounded-xl text-xs font-semibold peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary transition-all">Career</div>
+            </label>
+          </div>
+          <input type="hidden" id="m-type" value="Academic Review"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Agenda / Private Notes</label>
+          <textarea id="m-remarks" rows="3" placeholder="What is the goal of this meeting?" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-4 focus:ring-primary/10 focus:border-primary outline-none transition-all resize-none"></textarea>
+        </div>
+      </div>
+      <div id="m-msg" class="hidden text-sm font-semibold p-4 rounded-2xl"></div>
+      <div class="flex gap-4 pt-2">
+        <button type="submit" id="m-btn" class="flex-1 bg-primary text-white py-4 rounded-2xl font-black text-sm hover:bg-blue-600 transition-all shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-95">Schedule Session</button>
+        <button type="button" onclick="closeSchedule()" class="px-8 py-4 rounded-2xl border border-slate-200 text-sm font-bold text-slate-600 hover:bg-slate-50 transition-all">Cancel</button>
+      </div>
+</form>
+  </div>
+</div>
+<!-- ===== REPORT UPLOAD MODAL ===== -->
+<div id="report-modal" class="modal-bg fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div class="bg-purple-600 p-6 text-white flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+          <span class="material-symbols-outlined msym">upload_file</span>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-xl leading-tight">Send Report to Psychologist</h3>
+          <p class="text-purple-100 text-xs mt-0.5">Share student performance securely</p>
+        </div>
+      </div>
+      <button onclick="closeReportUpload()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+        <span class="material-symbols-outlined msym">close</span>
+      </button>
+    </div>
+    <form id="report-form" onsubmit="submitReport(event)" class="p-8 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="md:col-span-2">
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Student Selection</label>
+          <div id="r-student-static" class="hidden">
+            <input type="text" id="r-student-name" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 outline-none cursor-not-allowed"/>
+          </div>
+          <div id="r-student-select-area">
+            <select id="r-student-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-4 focus:ring-purple-600/10 focus:border-purple-600 outline-none transition-all appearance-none cursor-pointer"></select>
+          </div>
+          <input type="hidden" id="r-student-id"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Select Psychologist *</label>
+          <select id="r-psychologist" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-4 focus:ring-purple-600/10 focus:border-purple-600 outline-none transition-all appearance-none cursor-pointer"></select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Attach Special Report (Optional)</label>
+          <div class="relative border-2 border-dashed border-slate-200 rounded-xl p-4 text-center hover:bg-slate-50 transition-colors">
+            <input type="file" id="r-file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"/>
+            <div class="text-slate-400 py-2">
+              <span class="material-symbols-outlined msym text-2xl mb-1">cloud_upload</span>
+              <p class="text-xs font-semibold">Click or drag file to upload</p>
+              <p class="text-[10px] mt-1" id="r-file-name">Max size: 5MB</p>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 pl-1">Confidential Notes</label>
+          <textarea id="r-notes" rows="3" required placeholder="Why is this student being referred?" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-4 focus:ring-purple-600/10 focus:border-purple-600 outline-none transition-all resize-none"></textarea>
+        </div>
+      </div>
+      <div id="r-msg" class="hidden text-sm font-semibold p-4 rounded-2xl"></div>
+      <div class="flex gap-4 pt-2">
+        <button type="submit" id="r-btn" class="flex-1 bg-purple-600 text-white py-4 rounded-2xl font-black text-sm hover:bg-purple-700 transition-all shadow-lg shadow-purple-600/20 hover:shadow-purple-600/30 active:scale-95">Send Report</button>
+        <button type="button" onclick="closeReportUpload()" class="px-8 py-4 rounded-2xl border border-slate-200 text-sm font-bold text-slate-600 hover:bg-slate-50 transition-all">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+function loadPsychologists() {
+  fetch('/api/method/mentoring_system.api.get_psychologists')
+    .then(res => res.json())
+    .then(data => {
+      console.log("PSYCHOLOGISTS:", data);  // 🔥 ADD THIS
+      allPsychologists = data.message || [];
+    })
+    .catch(err => console.error(err));
+}
+let mentorIdFromURL = "{{ mentor_id }}";
+
+// ===== STATE =====
+let allStudents = [], allMeetings = [], allPsychologists = [], mentorInfo = null, mentorDocName = null;
+let currentFilter = 'all', currentStudentId = null;
+const LOW = 40, WARN = 50; // % thresholds
+// ===== INIT =====
+window.addEventListener('DOMContentLoaded', () => {
+  loadMentor();
+  loadStudents();
+  loadPsychologists();   // ✅ ADD THIS
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+ loadMentor();     // 🔥 first load mentor
+loadStudents();   // then students
+  document.querySelectorAll('input[name="m-type-radio"]').forEach(rad => {
+    rad.addEventListener('change', (e) => {
+      document.getElementById('m-type').value = e.target.value;
+    });
+  });
+
+  // Scroll Spy
+  const mainArea = document.querySelector('main > div:first-of-type');
+  if (mainArea) {
+    mainArea.addEventListener('scroll', () => {
+      const sections = ['dashboard', 'students', 'meetings'];
+      let current = 'dashboard';
+      const atBottom = mainArea.scrollTop + mainArea.clientHeight >= mainArea.scrollHeight - 50;
+      
+      if (atBottom) {
+        current = 'meetings';
+      } else {
+        for (const s of sections) {
+          const el = document.getElementById('section-' + s);
+          if (el && el.offsetTop <= mainArea.scrollTop + 150) {
+            current = s;
+          }
+        }
+      }
+      updateNavUi(current);
+    });
+  }
+});
+
+function updateNavUi(name) {
+  document.querySelectorAll('.nav-link').forEach(e => {
+    e.classList.remove('bg-primary', 'text-white', 'shadow-lg', 'shadow-primary/20');
+    e.classList.add('text-slate-600', 'hover:bg-blue-50');
+  });
+  const a = document.getElementById('nav-' + name);
+  if (a) {
+    a.classList.add('bg-primary', 'text-white', 'shadow-lg', 'shadow-primary/20');
+    a.classList.remove('text-slate-600', 'hover:bg-blue-50');
+  }
+  const titles = { dashboard: 'Mentor Dashboard', students: 'My Students', meetings: 'Meetings & Timeline' };
+  const hTitle = document.getElementById('page-title');
+  if (hTitle) hTitle.textContent = titles[name] || 'Dashboard';
+}
+async function loadData() {
+  try {
+    const csrf = (typeof frappe !== 'undefined') ? frappe.csrf_token : '';
+    const r = await fetch('/api/method/mentoring_system.mentor_dashboard_api.get_mentor_dashboard_data',
+      { headers: { 'X-Frappe-CSRF-Token': csrf } });
+    if (!r.ok) throw new Error();
+    const j = await r.json();
+    const d = j.message || j;
+    mentorInfo = d.mentor; mentorDocName = d.mentor.name;
+    allStudents = d.students || [];
+    allMeetings = d.meetings || [];
+    allPsychologists = d.psychologists || [];
+    applyMentor(mentorInfo);
+    applyStats(d.stats);
+    renderAll();
+  } catch {
+    allStudents = demoStudents(); allMeetings = demoMeetings();
+    applyStats({ total_students: allStudents.length, at_risk_count: allStudents.filter(s=>s.at_risk).length,
+      completed_meetings: 3, upcoming_meetings: 2 });
+    renderAll();
+  }
+}
+// ===== RENDER =====
+function renderAll() {
+  renderStudentGrid();
+  renderDashWidgets();
+  renderMeetingsList();
+  populateStudentSelect();
+  populatePsychologistSelect();
+}
+function getStudentRisk(s) {
+  if (!s.marks || s.marks.length === 0) return 'none';
+  let anyLow = false, anyWarn = false;
+  for (const m of s.marks) {
+    const p1 = pct(m.series_1_marks, m.series_1_out_of);
+    const p2 = pct(m.series_2_marks, m.series_2_out_of);
+    if (p1 < LOW || p2 < LOW) anyLow = true;
+    else if (p1 < WARN || p2 < WARN) anyWarn = true;
+  }
+  return anyLow ? 'risk' : (anyWarn ? 'warn' : 'ok');
+}
+function renderStudentGrid() {
+  const q = (document.getElementById('s-search').value || '').toLowerCase();
+  const grid = document.getElementById('students-grid');
+  let list = allStudents.filter(s =>
+    (!q || s.student_name.toLowerCase().includes(q) || (s.course||'').toLowerCase().includes(q)) &&
+    (currentFilter === 'all' || (currentFilter === 'risk' && getStudentRisk(s) === 'risk') ||
+     (currentFilter === 'ok' && getStudentRisk(s) !== 'risk'))
+  );
+  if (!list.length) { grid.innerHTML = '<p class="text-slate-400 col-span-3 py-8 text-center">No students found.</p>'; return; }
+  grid.innerHTML = list.map(s => {
+    const risk = getStudentRisk(s);
+    const [badge, border] = risk === 'risk' ? ['⚠️ At Risk','border-red-200'] : risk === 'warn' ? ['⚡ Warning','border-yellow-200'] : ['✓ On Track','border-green-200'];
+    const mst = s.meeting_stats || {};
+    const s1 = getMarkStats(s.marks, 'series_1_marks', 'series_1_out_of');
+    const s2 = getMarkStats(s.marks, 'series_2_marks', 'series_2_out_of');
+    return `<div onclick="openStudent('${s.name}')" class="bg-white rounded-2xl border-2 ${border} shadow-sm p-5 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all">
+      <div class="flex items-start justify-between mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-50 text-primary flex items-center justify-center font-bold text-sm">${(s.student_name||'?')[0].toUpperCase()}</div>
+          <div>
+            <p class="font-bold text-sm">${s.student_name}</p>
+            <p class="text-xs text-slate-400">${s.course||''} ${s.department?'• '+s.department:''}</p>
+          </div>
+        </div>
+        <span class="text-xs px-2 py-0.5 rounded-full font-bold ${risk==='risk'?'risk-badge':risk==='warn'?'warn-badge':'ok-badge'}">${badge}</span>
+      </div>
+      <!-- Marks bars -->
+      <div class="space-y-1.5 mb-3">
+        <div>
+          <div class="flex justify-between text-xs text-slate-500 mb-0.5"><span>Series 1</span><span class="${s1.pct<LOW?'text-red-500 font-bold':s1.pct<WARN?'text-yellow-600 font-bold':'text-green-600 font-bold'}">${s1.obtained}/${s1.max}</span></div>
+          <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ${s1.pct<LOW?'bg-red-500':s1.pct<WARN?'bg-yellow-400':'bg-green-500'}" style="width:${Math.min(s1.pct,100)}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs text-slate-500 mb-0.5"><span>Series 2</span><span class="${s2.pct<LOW?'text-red-500 font-bold':s2.pct<WARN?'text-yellow-600 font-bold':'text-green-600 font-bold'}">${s2.obtained}/${s2.max}</span></div>
+          <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ${s2.pct<LOW?'bg-red-500':s2.pct<WARN?'bg-yellow-400':'bg-green-500'}" style="width:${Math.min(s2.pct,100)}%"></div></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-50">
+        <span>📋 ${mst.total||0} meetings</span>
+        <span>✅ ${mst.completed||0} done</span>
+        <span>⏰ ${mst.upcoming||0} upcoming</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderDashWidgets() {
+  const risk = allStudents.filter(s => getStudentRisk(s) === 'risk');
+  const el = document.getElementById('dash-atrisk');
+  if (!risk.length) { el.innerHTML = '<p class="text-slate-400 text-sm py-4 text-center">🎉 No at-risk students!</p>'; }
+  else el.innerHTML = risk.slice(0,5).map(s => `
+    <div onclick="openStudent('${s.name}')" class="flex items-center justify-between p-3 bg-red-50 border border-red-100 rounded-xl cursor-pointer hover:bg-red-100 transition-colors">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-red-200 text-red-700 flex items-center justify-center font-bold text-xs">${(s.student_name||'?')[0].toUpperCase()}</div>
+        <div><p class="text-sm font-bold">${s.student_name}</p><p class="text-xs text-red-400">${s.course||''}</p></div>
+      </div>
+      <span class="text-xs text-red-400">View →</span>
+    </div>`).join('');
+  const dm = document.getElementById('dash-meetings');
+  const today = new Date().toISOString().slice(0,10);
+  // Sort: upcoming first, then by date desc
+  const sorted = [...allMeetings].sort((a,b) => {
+    const isUA = a.date_of_meeting >= today, isUB = b.date_of_meeting >= today;
+    if (isUA && !isUB) return -1; if (!isUA && isUB) return 1;
+    return b.date_of_meeting > a.date_of_meeting ? 1 : -1;
+  });
+  const recent = sorted.slice(0,4);
+  if (!recent.length) { dm.innerHTML = '<p class="text-slate-400 text-sm py-4 text-center">No meetings yet</p>'; }
+  else dm.innerHTML = recent.map(m => {
+    const upcoming = m.date_of_meeting >= today;
+    const sName = (allStudents.find(s=>s.name===m.student)||{}).student_name || 'Student';
+    return `<div onclick="nav('meetings')" class="flex items-center justify-between p-3 ${upcoming?'bg-blue-50 border border-blue-100 shadow-sm':'bg-slate-50 border border-slate-100'} rounded-2xl cursor-pointer hover:scale-[1.02] transition-all">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg ${upcoming?'bg-blue-600 text-white animate-pulse':'bg-slate-200 text-slate-500'} flex items-center justify-center">
+          <span class="material-symbols-outlined msym text-sm">${upcoming?'event_upcoming':'check'}</span>
+        </div>
+        <div>
+          <p class="text-xs font-black text-slate-800">${m.meeting_type||'Session'}</p>
+          <p class="text-[10px] text-slate-400 font-bold uppercase tracking-tight">${sName} • ${m.date_of_meeting}</p>
+        </div>
+      </div>
+      <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${upcoming?'bg-primary text-white':'bg-slate-200 text-slate-600'}">${upcoming?'Upcoming':(m.meeting_status||'Past')}</span>
+    </div>`;
+  }).join('');
+}
+function renderMeetingsList() {
+  const today = new Date().toISOString().slice(0,10);
+  const upcoming = allMeetings.filter(m => m.date_of_meeting >= today);
+  const past = allMeetings.filter(m => m.date_of_meeting < today);
+  const area = document.getElementById('meetings-list');
+  
+  if (!allMeetings.length) {
+    area.innerHTML = '<div class="bg-white rounded-3xl p-16 text-center border-2 border-dashed border-slate-100"><div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300"><span class="material-symbols-outlined msym text-4xl">event_busy</span></div><h4 class="font-black text-xl text-slate-800">No sessions scheduled</h4><p class="text-slate-400 max-w-xs mx-auto mt-2">Start mentoring by scheduling your first session with a student.</p><button onclick="openSchedule()" class="mt-6 bg-primary text-white px-8 py-3 rounded-2xl font-black text-sm shadow-xl shadow-primary/20 transition-all active:scale-95">Schedule Now</button></div>';
+    return;
+  }
+
+  let html = '<div class="relative pl-4 mt-4">';
+  html += '<div class="timeline-line"></div>';
+  
+  if (upcoming.length) {
+    html += `<p class="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-6 flex items-center gap-2 relative z-10"><span class="w-2 h-2 rounded-full bg-primary animate-ping"></span> Upcoming Sessions</p>`;
+    html += upcoming.map(m=>`<div class="timeline-item"><div class="timeline-dot upcoming"></div>${meetCardProfessional(m,true)}</div>`).join('');
+  }
+  
+  if (past.length) {
+    html += `<p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6 mt-10 flex items-center gap-2 relative z-10">Past Records</p>`;
+    html += past.map(m=>`<div class="timeline-item"><div class="timeline-dot past"></div>${meetCardProfessional(m,false)}</div>`).join('');
+  }
+  
+  html += '</div>';
+  area.innerHTML = html;
+}
+function meetCardProfessional(m, upcoming) {
+  const sName = (allStudents.find(s=>s.name===m.student)||{}).student_name || m.student || 'Unknown Student';
+  const pName = m.psychologist ? (allPsychologists.find(p=>p.name===m.psychologist)||{}).psychologist_name : null;
+  const status = (m.meeting_status || 'Scheduled').toLowerCase();
+  const statusClass = status === 'completed' ? 'badge-completed' : (status === 'cancelled' ? 'badge-cancelled' : 'badge-scheduled');
+  
+  return `
+    <div class="meet-card-prof p-5 flex items-center justify-between group">
+      <div class="flex items-center gap-5">
+        <div class="w-12 h-12 rounded-2xl bg-slate-50 group-hover:bg-primary/5 flex items-center justify-center text-slate-400 group-hover:text-primary transition-colors">
+          <span class="material-symbols-outlined msym text-2xl">${upcoming?'calendar_today':'check_circle'}</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <h5 class="font-extrabold text-sm text-slate-800">${m.meeting_type || 'General Session'}</h5>
+            <span class="badge-prof ${statusClass}">${m.meeting_status || 'Scheduled'}</span>
+          </div>
+          <div class="flex items-center gap-4 text-xs text-slate-400 font-medium">
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">person</span> ${sName}</span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">schedule</span> ${m.date_of_meeting} ${m.time_of_meeting?m.time_of_meeting.slice(0,5):''}</span>
+            ${pName ? `<span class="flex items-center gap-1.5 text-primary bg-primary/5 px-2 py-0.5 rounded-md"><span class="material-symbols-outlined text-sm">psychology</span> ${pName}</span>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="hidden sm:block text-right">
+        <p class="text-[10px] font-black text-slate-300 uppercase leading-none mb-1">Agenda</p>
+        <p class="text-xs text-slate-500 italic max-w-xs truncate">${m.remarks || 'No agenda provided'}</p>
+      </div>
+    </div>
+  `;
+}
+// ===== STUDENT DRAWER =====
+function openStudent(id) {
+  const s = allStudents.find(x => x.name === id);
+  if (!s) return;
+  currentStudentId = id;
+  document.getElementById('dr-avatar').textContent = (s.student_name||'?')[0].toUpperCase();
+  document.getElementById('dr-name').textContent = s.student_name;
+  document.getElementById('dr-course').textContent = s.course || '';
+  document.getElementById('dr-dept').textContent = s.department || '';
+  document.getElementById('dr-email').textContent = s.email || '—';
+  document.getElementById('dr-email-link').href = s.email ? 'mailto:'+s.email : '#';
+  document.getElementById('dr-phone').textContent = s.phone || '—';
+  document.getElementById('dr-cgpa').textContent = s.cgpa || '—';
+  const mst = s.meeting_stats || {};
+  document.getElementById('dr-total').textContent = mst.total || 0;
+  document.getElementById('dr-done').textContent = mst.completed || 0;
+  document.getElementById('dr-upcoming').textContent = mst.upcoming || 0;
+  // Risk badge
+  const risk = getStudentRisk(s);
+  const badge = document.getElementById('dr-atrisk-badge');
+  if (risk === 'risk') { badge.className = 'text-xs px-2 py-0.5 rounded-full font-bold risk-badge'; badge.textContent = '⚠️ At Risk'; badge.classList.remove('hidden'); }
+  else if (risk === 'warn') { badge.className = 'text-xs px-2 py-0.5 rounded-full font-bold warn-badge'; badge.textContent = '⚡ Warning'; badge.classList.remove('hidden'); }
+  else { badge.classList.add('hidden'); }
+  // Marks table
+  renderMarksTable(s.marks || []);
+  // Meetings for this student
+  const sMeets = allMeetings.filter(m => m.student === id);
+  const dl = document.getElementById('dr-meetings-list');
+    if (!sMeets.length) { dl.innerHTML = '<p class="text-slate-400 text-sm italic py-4">No meetings recorded for this student.</p>'; }
+    else dl.innerHTML = sMeets.map(m => {
+      const pName = m.psychologist ? (allPsychologists.find(p=>p.name===m.psychologist)||{}).psychologist_name : null;
+      const status = (m.meeting_status || 'Scheduled').toLowerCase();
+      const statusClass = status === 'completed' ? 'badge-completed' : (status === 'cancelled' ? 'badge-cancelled' : 'badge-scheduled');
+      return `
+        <div class="p-4 bg-slate-50 border border-slate-100 rounded-2xl mb-3 flex items-center justify-between group hover:border-primary/20 transition-all">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <p class="text-sm font-extrabold text-slate-800">${m.meeting_type||'Session'}</p>
+              <span class="badge-prof ${statusClass}">${m.meeting_status||'—'}</span>
+            </div>
+            <p class="text-[10px] text-slate-500 font-bold flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-xs">calendar_today</span> ${m.date_of_meeting} ${m.time_of_meeting?m.time_of_meeting.slice(0,5):''}
+              ${pName ? ` • <span class="text-primary font-black uppercase tracking-tighter">Referral</span> ${pName}` : ''}
+            </p>
+          </div>
+          <div class="text-right">
+             <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Notes</p>
+             <p class="text-[11px] text-slate-600 truncate max-w-[120px]">${m.remarks||'—'}</p>
+          </div>
+        </div>`;
+    }).join('');
+  document.getElementById('drawer-overlay').classList.remove('hidden');
+  document.getElementById('student-drawer').classList.add('open');
+}
+function renderMarksTable(marks) {
+  const mc = document.getElementById('marks-container');
+  if (!marks.length) { mc.innerHTML = '<p class="text-slate-400 text-sm">No marks recorded yet. Add marks via the Student Marks doctype in Frappe.</p>'; return; }
+  mc.innerHTML = `<div class="overflow-x-auto rounded-xl border border-slate-100">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="bg-slate-50 border-b border-slate-100">
+          <th class="text-left px-4 py-3 font-bold text-slate-500 text-xs uppercase tracking-wide">Subject</th>
+          <th class="text-center px-4 py-3 font-bold text-slate-500 text-xs uppercase tracking-wide">Series 1</th>
+          <th class="text-center px-4 py-3 font-bold text-slate-500 text-xs uppercase tracking-wide">S1 %</th>
+          <th class="text-center px-4 py-3 font-bold text-slate-500 text-xs uppercase tracking-wide">Series 2</th>
+          <th class="text-center px-4 py-3 font-bold text-slate-500 text-xs uppercase tracking-wide">S2 %</th>
+        </tr>
+      </thead>
+      <tbody>${marks.map(m => {
+        const p1 = pct(m.series_1_marks, m.series_1_out_of);
+        const p2 = pct(m.series_2_marks, m.series_2_out_of);
+        return `<tr class="border-b border-slate-50 hover:bg-slate-50 transition-colors">
+          <td class="px-4 py-3 font-semibold">${m.subject}</td>
+          <td class="px-4 py-3 text-center">${m.series_1_marks??'—'} / ${m.series_1_out_of||50}</td>
+          <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-lg text-xs font-bold ${p1<LOW?'low-mark':p1<WARN?'warn-mark':'good-mark'}">${p1}%</span></td>
+          <td class="px-4 py-3 text-center">${m.series_2_marks??'—'} / ${m.series_2_out_of||50}</td>
+          <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-lg text-xs font-bold ${p2<LOW?'low-mark':p2<WARN?'warn-mark':'good-mark'}">${p2}%</span></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+    <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex gap-4 text-xs">
+      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-red-500 inline-block"></span> Below ${LOW}% — Low</span>
+      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-yellow-400 inline-block"></span> ${LOW}–${WARN}% — Warning</span>
+      <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-green-500 inline-block"></span> Above ${WARN}% — Good</span>
+    </div>
+  </div>`;
+}
+function closeDrawer() {
+  document.getElementById('student-drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.add('hidden');
+  currentStudentId = null;
+}
+function scheduleForCurrent() {
+  closeDrawer();
+  openSchedule(currentStudentId);
+}
+// ===== MEETING MODAL =====
+function openSchedule(studentId) {
+
+  populateStudentSelect();   // ✅ FIX HERE
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate()+1);
+
+  document.getElementById('m-date').value = tomorrow.toISOString().slice(0,10);
+  document.getElementById('m-time').value = '10:00';
+
+  if (studentId) {
+    document.getElementById('m-student').value = studentId;
+  }
+
+  document.getElementById('schedule-modal').classList.add('open');
+}
+function closeSchedule() {
+  document.getElementById('schedule-modal').classList.remove('open');
+  document.getElementById('m-msg').classList.add('hidden');
+  document.getElementById('meet-form').reset();
+  document.getElementById('m-remarks').value = '';
+  document.getElementById('m-psychologist').value = '';
+  document.getElementById('m-btn').disabled = false;
+  document.getElementById('m-btn').textContent = 'Schedule Meeting';
+}
+
+// ===== REPORT UPLOAD MODAL =====
+function openReportUpload(studentId) {
+  closeDrawer();
+
+  const staticArea = document.getElementById('r-student-static');
+  const selectArea = document.getElementById('r-student-select-area');
+
+  // ✅ STUDENT HANDLING
+  if (studentId) {
+    const s = allStudents.find(x => x.name === studentId);
+    if (!s) return;
+
+    document.getElementById('r-student-id').value = s.name;
+    document.getElementById('r-student-name').value =
+      s.student_name + (s.course ? ` (${s.course})` : '');
+
+    staticArea.classList.remove('hidden');
+    selectArea.classList.add('hidden');
+  } else {
+    populateReportStudentSelect();
+    document.getElementById('r-student-id').value = '';
+    staticArea.classList.add('hidden');
+    selectArea.classList.remove('hidden');
+  }
+
+  // ✅ PSYCHOLOGIST DROPDOWN
+  const sel = document.getElementById('r-psychologist');
+  sel.innerHTML = '<option value="">Select psychologist *...</option>';
+
+ allPsychologists.forEach(p => {
+  const spec = p.specialization ? ` (${p.specialization})` : '';
+
+  sel.innerHTML += `
+    <option value="${p.name}">
+      ${p.psychologist_name}${spec}
+    </option>`;
+});
+
+
+  document.getElementById('report-modal').classList.add('open');
+}
+
+function openReportUploadForCurrent() {
+  openReportUpload(currentStudentId);
+}
+
+function populateReportStudentSelect() {
+  const sel = document.getElementById('r-student-select');
+  sel.innerHTML = '<option value="">Choose student...</option>';
+  allStudents.forEach(s => {
+    sel.innerHTML += `<option value="${s.name}">${s.student_name} (${s.course||''})</option>`;
+  });
+}
+
+function closeReportUpload() {
+  document.getElementById('report-modal').classList.remove('open');
+  document.getElementById('r-msg').classList.add('hidden');
+  document.getElementById('report-form').reset();
+  document.getElementById('r-notes').value = '';
+  document.getElementById('r-file-name').textContent = 'Max size: 5MB';
+  document.getElementById('r-btn').disabled = false;
+  document.getElementById('r-btn').textContent = 'Send Report';
+}
+
+function showReportMsg(msg, c) {
+  const el = document.getElementById('r-msg');
+  el.className = `text-sm font-semibold px-3 py-2 rounded-xl bg-${c}-50 text-${c}-700 border border-${c}-200`;
+  el.textContent = msg; el.classList.remove('hidden');
+}
+
+async function submitReport(e) {
+  e.preventDefault();
+  const btn = document.getElementById('r-btn');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  
+  const studentId = document.getElementById('r-student-id').value || document.getElementById('r-student-select').value;
+  if (!studentId) { showReportMsg('❌ Please select a student', 'red'); btn.disabled = false; btn.textContent = 'Send Report'; return; }
+
+  const payload = {
+    student: studentId,
+    psychologist: document.getElementById('r-psychologist').value,
+    notes: document.getElementById('r-notes').value,
+  };
+  
+  try {
+    const csrf = (typeof frappe !== 'undefined') ? frappe.csrf_token : '';
+    const r = await fetch('/api/method/mentoring_system.api.send_psychologist_report',
+      { method:'POST', headers:{'Content-Type':'application/json','X-Frappe-CSRF-Token':csrf}, body:JSON.stringify(payload) });
+    if (r.ok) { showReportMsg('✅ Report sent successfully!','green'); setTimeout(closeReportUpload,1800); }
+    else { const err=await r.json(); showReportMsg('❌ '+(err.exc_type||'Error sending report'),'red'); btn.disabled=false; btn.textContent='Send Report'; }
+  } catch {
+    // Demo fallback
+    const s = allStudents.find(x=>x.name===payload.student);
+    const p = allPsychologists.find(x=>x.name===payload.psychologist);
+    console.log(`Demo: Sent report for ${s?s.student_name:'Student'} to ${p?p.psychologist_name:'Psychologist'}`);
+    showReportMsg('✅ Report sent successfully (demo mode)!','green');
+    setTimeout(closeReportUpload,1800);
+  }
+}
+
+// File input listener for Report Modal
+document.addEventListener('DOMContentLoaded', () => {
+  const fileInput = document.getElementById('r-file');
+  if (fileInput) {
+    fileInput.addEventListener('change', function() {
+      const nameArea = document.getElementById('r-file-name');
+      if (this.files && this.files.length > 0) {
+        nameArea.textContent = this.files[0].name;
+        nameArea.classList.add('text-purple-600', 'font-bold');
+      } else {
+        nameArea.textContent = 'Max size: 5MB';
+        nameArea.classList.remove('text-purple-600', 'font-bold');
+      }
+    });
+  }
+});
+
+async function submitMeeting(e) {
+  e.preventDefault();
+  const btn = document.getElementById('m-btn');
+  btn.disabled = true; btn.textContent = 'Scheduling...';
+const payload = {
+  student: document.getElementById('m-student').value,
+  date_of_meeting: document.getElementById('m-date').value,
+  time_of_meeting: document.getElementById('m-time').value + ':00',
+  meeting_type: document.getElementById('m-type').value,
+  remarks: document.getElementById('m-remarks').value,
+  source: "mentor"   // ✅ ADD THIS
+};
+  try {
+    const csrf = (typeof frappe !== 'undefined') ? frappe.csrf_token : '';
+    const r = await fetch('/api/method/mentoring_system.api.schedule_meeting',
+      { method:'POST', headers:{'Content-Type':'application/json','X-Frappe-CSRF-Token':csrf}, body:JSON.stringify(payload) });
+    if (r.ok) { showMsg('✅ Meeting scheduled!','green'); await loadStudents(); setTimeout(closeSchedule,1800); }
+    else { const err=await r.json(); showMsg('❌ '+(err.exc_type||'Error'),'red'); btn.disabled=false; btn.textContent='Schedule Meeting'; }
+  } catch {
+    allMeetings.unshift({ student:payload.student, psychologist:payload.psychologist,
+      date_of_meeting:payload.date_of_meeting, time_of_meeting:payload.time_of_meeting,
+      meeting_type:payload.meeting_type, meeting_status:'Scheduled', remarks:payload.remarks });
+    const s = allStudents.find(x=>x.name===payload.student);
+    if (s) { s.meeting_stats = s.meeting_stats||{}; s.meeting_stats.total=(s.meeting_stats.total||0)+1; s.meeting_stats.upcoming=(s.meeting_stats.upcoming||0)+1; }
+    // Update global stat
+    const stUp = document.getElementById('st-upcoming');
+    if(stUp) stUp.textContent = parseInt(stUp.textContent||'0') + 1;
+    renderAll();
+    showMsg('✅ Meeting scheduled (demo mode)!','green');
+    setTimeout(closeSchedule,1800);
+  }
+}
+function showMsg(msg, c) {
+  const el=document.getElementById('m-msg');
+  el.className=`text-sm font-semibold px-3 py-2 rounded-xl bg-${c}-50 text-${c}-700 border border-${c}-200`;
+  el.textContent=msg; el.classList.remove('hidden');
+}
+// ===== NAV =====
+function nav(name) {
+  const el = document.getElementById('section-'+name);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+  // updateNavUi is handled by scroll event for consistency
+}
+function setFilter(f) {
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>{ b.classList.remove('bg-primary','text-white'); b.classList.add('bg-white','border'); });
+  document.getElementById('f-'+f).classList.add('bg-primary','text-white'); document.getElementById('f-'+f).classList.remove('bg-white');
+  renderStudentGrid();
+}
+function filterStudents() { renderStudentGrid(); }
+function populateStudentSelect() {
+  const sel = document.getElementById('m-student');
+
+  sel.innerHTML = '<option value="">Select student...</option>';
+
+  allStudents.forEach(s => {
+    sel.innerHTML += `<option value="${s.name}">${s.student_name} (${s.course || ''})</option>`;
+  });
+
+  // ✅ Auto select first student
+  if (allStudents.length > 0) {
+    sel.value = allStudents[0].name;
+  }
+}
+// ===== HELPERS =====
+function populatePsychologistSelect() {
+  const sel=document.getElementById('m-psychologist');
+  sel.innerHTML='<option value="">Select psychologist (optional)...</option>';
+  allPsychologists.forEach(p=>{ sel.innerHTML+=`<option value="${p.name}">${p.psychologist_name} (${p.specialization||''})</option>`; });
+}
+function pct(val, max) { if(!max||max<=0) return 0; return Math.round((val||0)/max*100); }
+function getMarkStats(marks, vField, mField) {
+  if(!marks||!marks.length) return {obtained:0, max:0, pct:0};
+  const valid = marks.filter(m => m[vField] !== undefined && m[mField] !== undefined);
+  if(!valid.length) return {obtained:0, max:0, pct:0};
+  const obtained = valid.reduce((sum, m) => sum + (m[vField] || 0), 0);
+  const max = valid.reduce((sum, m) => sum + (m[mField] || 0), 0);
+  const count = valid.length;
+  // We want to show average marks per subject for consistency
+  const avgObt = Math.round((obtained/count) * 10) / 10;
+  const avgMax = Math.round((max/count) * 10) / 10;
+  const percentage = max > 0 ? Math.round((obtained / max) * 100) : 0;
+  return {obtained: avgObt, max: avgMax, pct: percentage};
+}
+function avgPct(marks, vField, mField) {
+  if(!marks||!marks.length) return 0;
+  const vals=marks.map(m=>pct(m[vField],m[mField])).filter(v=>v>=0);
+  return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+}
+function statusColor(st) {
+  const s=(st||'').toLowerCase();
+  if(s==='completed') return 'bg-green-100 text-green-700';
+  if(s==='cancelled') return 'bg-red-100 text-red-600';
+  return 'bg-blue-100 text-primary';
+}
+// ===== MENTOR PROFILE TO UI =====
+function applyMentor(m) {
+  const ini=(m.mentor_name||'M')[0].toUpperCase();
+  ['hdr-avatar','pm-avatar'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=ini;});
+  setText('hdr-name',m.mentor_name); setText('hdr-dept',m.department||'Faculty');
+  setText('pm-name',m.mentor_name); setText('pm-email',m.email||'');
+  setText('pm-dept',m.department||''); 
+  setText('pm-expertise',m.expertise||'General Mentoring');
+  setText('pm-exp',(m.experience_years||'0') + ' Years Experience');
+  setText('pm-phone',m.phone||'N/A');
+  setText('pm-bio',m.bio||'No bio added yet.');
+  setText('welcome-name',(m.mentor_name||'').split(' ').slice(-1)[0]);
+}
+function applyStats(st) {
+  setText('st-students',st.total_students);
+  setText('st-atrisk',st.at_risk_count||0);
+  setText('st-completed',st.completed_meetings||0);
+  setText('st-upcoming',st.upcoming_meetings||0);
+}
+function setText(id,val){const el=document.getElementById(id);if(el)el.textContent=val??'—';}
+// ===== DEMO DATA =====
+function loadMentor() {
+ fetch(`/api/method/mentoring_system.api.get_mentor_info?mentor_id=${mentorIdFromURL}`)
+    .then(res => res.json())
+    .then(data => {
+      console.log("MENTOR API:", data);
+
+      const mentor = data.message;
+
+      if (mentor) {
+        applyMentor(mentor);  // 🔥 updates UI
+      }
+    })
+    .catch(err => console.error(err));
+}
+
+function loadStudents() {
+  fetch(`/api/method/mentoring_system.api.get_full_students?mentor_id=${mentorIdFromURL}`)
+    .then(res => res.json())
+    .then(data => {
+      const students = data.message || [];
+
+      allStudents = students.map(s => ({
+        ...s,
+        course: "",
+        cgpa: 0
+      }));
+
+      // ✅ collect meetings
+      allMeetings = allStudents.flatMap(s => s.meetings || []);
+
+      // 🔥 CALCULATE STATS
+      const totalStudents = allStudents.length;
+
+      const atRisk = allStudents.filter(s => getStudentRisk(s) === 'risk').length;
+
+      const completed = allMeetings.filter(m => m.meeting_status === "Completed").length;
+
+      const upcoming = allMeetings.filter(m => m.meeting_status === "Scheduled").length;
+
+      // ✅ UPDATE UI
+      document.getElementById('st-students').textContent = totalStudents;
+      document.getElementById('st-atrisk').textContent = atRisk;
+      document.getElementById('st-completed').textContent = completed;
+      document.getElementById('st-upcoming').textContent = upcoming;
+
+      renderAll();
+    })
+    .catch(err => console.error(err));
+}
+
+function demoMeetings() {
+  const d1 = new Date(); d1.setDate(d1.getDate() + 2);
+  const d2 = new Date(); d2.setDate(d2.getDate() - 5);
+  return [
+    { student: 'STU-001', psychologist: 'PSY-001', meeting_type: 'Counseling Session', date_of_meeting: d1.toISOString().slice(0, 10), time_of_meeting: '10:00:00', meeting_status: 'Scheduled', remarks: 'Session with psychologist for stress management' },
+    { student: 'STU-003', meeting_type: 'Progress Check', date_of_meeting: d1.toISOString().slice(0, 10), time_of_meeting: '11:30:00', meeting_status: 'Scheduled', remarks: 'Urgent: internal marks below passing' },
+    { student: 'STU-002', meeting_type: 'Career Guidance', date_of_meeting: d2.toISOString().slice(0, 10), time_of_meeting: '14:00:00', meeting_status: 'Completed', remarks: 'Discussed placement preparation' }
+  ];
+}
+</script>
+</body>
+</html>
+
+{% endblock %}

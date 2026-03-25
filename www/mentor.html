@@ -1,0 +1,304 @@
+{% extends "templates/web.html" %}
+
+{% block style %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #EEF2FF, #4F46E5);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .page-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+    
+    .page-header p.text-muted {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+    
+    .mentor-grid {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    
+    .mentor-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+        border-top: 4px solid #4F46E5;
+        text-decoration: none;
+        display: block;
+        color: inherit;
+    }
+    
+    .mentor-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.15);
+    }
+    
+    .mentor-name {
+        font-size: 1.5em;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+    
+    .mentor-expertise {
+        color: #4F46E5;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+    
+    .mentor-bio {
+        color: #7f8c8d;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+    
+    .mentor-email {
+        color: #7f8c8d;
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+    
+    .contact-btn {
+        display: inline-block;
+        padding: 8px 20px;
+        background: #4F46E5;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+        transition: background 0.3s;
+    }
+    
+    .contact-btn:hover {
+        background: #EEF2FF;
+        color: #4F46E5;
+    }
+    
+    .no-mentors {
+        text-align: center;
+        padding: 60px;
+        color: #7f8c8d;
+        grid-column: 1 / -1;
+    }
+    
+    /* Add Student Button */
+    .add-btn {
+        background: #4F46E5;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: background 0.3s;
+        display: inline-block;
+        margin: 20px 0;
+    }
+    
+    .add-btn:hover {
+        background: #EEF2FF;
+        color: #4F46E5;
+    }
+    
+    /* Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+    }
+    
+    .modal-content {
+        background-color: white;
+        margin: 10% auto;
+        padding: 30px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+    }
+    
+    .modal-content h2 {
+        color: #4F46E5;
+        margin-bottom: 20px;
+    }
+    
+    .modal-content input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 2px solid #eef2ff;
+        border-radius: 5px;
+        font-size: 1em;
+        box-sizing: border-box;
+    }
+    
+    .modal-content input:focus {
+        outline: none;
+        border-color: #4F46E5;
+    }
+    
+    .modal-content button[type="submit"] {
+        background: #4F46E5;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 5px;
+        font-size: 1em;
+        cursor: pointer;
+        width: 100%;
+        transition: background 0.3s;
+    }
+    
+    .modal-content button[type="submit"]:hover {
+        background: #EEF2FF;
+        color: #4F46E5;
+    }
+    
+    .close-btn {
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #7f8c8d;
+    }
+    
+    .close-btn:hover {
+        color: #4F46E5;
+    }
+    
+    .mentor-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        overflow: hidden;
+    }
+    
+    .mentor-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Our Mentors</h1>
+    <p class="text-muted">Connect with experienced professionals ready to guide you</p>
+</div>
+
+<div class="page-header">
+    <button class="add-btn" onclick="openMentorModal()">
+        + Add Mentor
+    </button>
+</div>
+
+<div class="mentor-grid">
+    {% set mentors = frappe.get_all("Mentor", fields=["mentor_name", "expertise", "bio", "email", "experience_years"]) %}
+    
+    {% for mentor in mentors %}
+    <div class="mentor-card">
+        <div class="mentor-avatar">
+            <img src="https://ui-avatars.com/api/?name={{mentor.mentor_name[0]}}&background=EEF2FF&color=4F46E5&rounded=true">
+        </div>
+        <h3 class="mentor-name">{{ mentor.mentor_name }}</h3>
+        <div class="mentor-expertise">{{ mentor.expertise or "General Mentoring" }}</div>
+        <div class="mentor-bio">{{ mentor.bio or "Experienced mentor ready to help you grow." }}</div>
+        <div class="mentor-email">📧 {{ mentor.email }}</div>
+        {% if mentor.experience_years %}
+        <div class="mentor-email">⏱️ {{ mentor.experience_years }} years experience</div>
+        {% endif %}
+        <a href="mailto:{{ mentor.email }}" class="contact-btn">Contact Mentor</a>
+    </div>
+    {% else %}
+    <div class="no-mentors">
+        <h3>No mentors available yet</h3>
+        <p>Check back soon!</p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Add Mentor Modal -->
+<div id="mentorModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeMentorModal()">&times;</span>
+        <h2>Add Mentor</h2>
+        <form id="mentorForm">
+            <input type="text" id="mentor_name" placeholder="Mentor Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="expertise" placeholder="Area of Expertise">
+            <input type="number" id="experience_years" placeholder="Years of Experience">
+            <textarea id="bio" placeholder="Brief bio" rows="4" style="width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #eef2ff; border-radius: 5px;"></textarea>
+            <button type="submit">Save Mentor</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openMentorModal() {
+    document.getElementById("mentorModal").style.display = "block";
+}
+
+function closeMentorModal() {
+    document.getElementById("mentorModal").style.display = "none";
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    let form = document.getElementById("mentorForm");
+    
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        let data = {
+            mentor_name: document.getElementById("mentor_name").value,
+            email: document.getElementById("email").value,
+            expertise: document.getElementById("expertise").value,
+            experience_years: document.getElementById("experience_years").value,
+            bio: document.getElementById("bio").value
+        };
+        
+        fetch("/api/resource/Mentor", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Frappe-CSRF-Token": frappe.csrf_token
+            },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert("Mentor Added Successfully");
+            location.reload();
+        })
+        .catch(err => {
+            alert("Error adding mentor: " + err.message);
+        });
+    });
+});
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    let modal = document.getElementById("mentorModal");
+    if (event.target == modal) {
+        closeMentorModal();
+    }
+}
+</script>
+{% endblock %}
