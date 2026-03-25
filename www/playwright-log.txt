@@ -1,0 +1,324 @@
+{"level":30,"time":"2026-03-25T06:20:18.906Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Listening on 127.0.0.1:57965"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:18.942Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.942Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.945Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.945Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:18.956Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.956Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.961Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.961Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:18.991Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.992Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.997Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:18.997Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.005Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.005Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.009Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.009Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.015Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.016Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.021Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.021Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.027Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.027Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.030Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.030Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.047Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.048Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.051Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.051Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.057Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.057Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.060Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.060Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.068Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.068Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.073Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.074Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.084Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.084Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.088Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.088Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.095Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.095Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.098Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.098Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.104Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.104Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.107Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.107Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.115Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.115Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.120Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.120Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.126Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.126Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.131Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.131Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.138Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.138Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.141Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.141Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.149Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.150Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.154Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.154Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.161Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.161Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.165Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.165Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.172Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.172Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.178Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method closeBrowser"}
+{"level":30,"time":"2026-03-25T06:20:19.178Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method closeBrowser"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:12757:15)
+    at PlaywrightServer.getActiveBrowser (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13677:59)
+    at PlaywrightServer.setTimeout (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js:13933:56)
+    at Object.onReceiveHalfClose (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server.js:1464:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:595:31)
+    at BaseServerInterceptingCall.handleEndEvent (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:635:14)
+    at ServerHttp2Stream.<anonymous> (/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/node_modules/@grpc/grpc-js/build/src/server-interceptors.js:394:18)
+    at ServerHttp2Stream.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+=============================================================
+{"level":30,"time":"2026-03-25T06:20:19.188Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.188Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2026-03-25T06:20:19.214Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"Start of node method closeAllBrowsers"}
+{"level":30,"time":"2026-03-25T06:20:19.215Z","pid":12281,"hostname":"aleesha-Vivobook-ASUSLaptop-K3504VA-K3504VAB","msg":"End of node method closeAllBrowsers"}

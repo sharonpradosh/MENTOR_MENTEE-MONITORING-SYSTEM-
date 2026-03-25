@@ -1,0 +1,113 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<link rel="stylesheet" href="/studentlist.css">
+
+{% set mentors = frappe.get_all("Mentor",
+    fields=["name","mentor_name","email","department"]
+) %}
+
+<div class="dashboard-wrapper">
+
+    <div class="page-header">
+        <h1>Select Mentor</h1>
+        <p class="text-muted">Choose a mentor to view full profile</p>
+    </div>
+    
+    <div class="page-header">
+        <button class="add-btn" onclick="openMentorModal()">
+            + Add Mentor
+        </button>
+    </div>
+
+    <div class="student-grid">
+
+        {% for m in mentors %}
+
+        <a href="/mentor_dashboard?name={{ m.name }}" class="student-card">
+
+            <div class="student-avatar">
+                <img src="https://ui-avatars.com/api/?name={{m.mentor_name[0]}}&background=EEF2FF&color=4F46E5&rounded=true">
+            </div>
+
+            <div class="student-info">
+                <h3>{{ m.mentor_name }}</h3>
+                <p>{{ m.department }}</p>
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- Modal -->
+<div id="mentorModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeMentorModal()">&times;</span>
+
+        <h2>Add Mentor</h2>
+
+        <form id="mentorForm">
+
+            <input type="text" id="mentor_name" placeholder="Mentor Name" required>
+            <input type="email" id="email" placeholder="Email">
+            <input type="text" id="department" placeholder="Department">
+
+            <button type="submit">Save Mentor</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function openMentorModal(){
+    document.getElementById("mentorModal").style.display="block";
+}
+
+function closeMentorModal(){
+    document.getElementById("mentorModal").style.display="none";
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    let form = document.getElementById("mentorForm");
+
+    form.addEventListener("submit", function(e){
+
+        e.preventDefault();
+
+        let data = {
+            mentor_name: document.getElementById("mentor_name").value,
+            email: document.getElementById("email").value,
+            department: document.getElementById("department").value,
+        };
+
+        fetch("/api/resource/Mentor",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json",
+                "X-Frappe-CSRF-Token": frappe.csrf_token
+            },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert("Mentor Added Successfully");
+            location.reload();
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

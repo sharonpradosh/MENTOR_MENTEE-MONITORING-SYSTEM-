@@ -1,0 +1,165 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-03-03 22:12:24.886625",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "mentor",
+  "student",
+  "psychologist",
+  "meeting_type",
+  "col_break1",
+  "date_of_meeting",
+  "time_of_meeting",
+  "details_section",
+  "remarks",
+  "col_break2",
+  "mark_of_student",
+  "status_section",
+  "meeting_status",
+  "action_items"
+ ],
+ "fields": [
+  {
+   "fieldname": "mentor",
+   "fieldtype": "Link",
+   "label": "Mentor",
+   "options": "Mentor",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "psychologist",
+   "fieldtype": "Link",
+   "label": "Psychologist",
+   "options": "Psychologist",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "meeting_type",
+   "fieldtype": "Select",
+   "label": "Meeting Type",
+   "options": "Academic Review\nProgress Check\nCareer Guidance\nPersonal Development\nGeneral Discussion",
+   "default": "Academic Review",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "col_break1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date_of_meeting",
+   "fieldtype": "Date",
+   "label": "Date of Meeting",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "time_of_meeting",
+   "fieldtype": "Time",
+   "label": "Time of Meeting",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Meeting Details"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks / Agenda"
+  },
+  {
+   "fieldname": "col_break2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mark_of_student",
+   "fieldtype": "Attach",
+   "label": "Mark Sheet / Attachment"
+  },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break",
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "meeting_status",
+   "fieldtype": "Select",
+   "label": "Meeting Status",
+   "options": "Scheduled\nCompleted\nCancelled\nRescheduled",
+   "default": "Scheduled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "action_items",
+   "fieldtype": "Text Editor",
+   "label": "Action Items / Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-11 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Mentoring System",
+ "name": "Mentor Meeting",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "role": "Mentor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "date_of_meeting",
+ "sort_order": "DESC",
+ "title_field": "student",
+ "states": [
+  {
+   "color": "Blue",
+   "title": "Scheduled"
+  },
+  {
+   "color": "Green",
+   "title": "Completed"
+  },
+  {
+   "color": "Red",
+   "title": "Cancelled"
+  }
+ ]
+}

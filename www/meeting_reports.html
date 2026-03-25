@@ -1,0 +1,766 @@
+{% extends "templates/web.html" %}
+
+{% block style %}
+<style>
+    .reports-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    
+    .page-header {
+        background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+    
+    /* Mentor Search Section - NEW */
+    .mentor-search-section {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+    
+    .search-title {
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-size: 1.2em;
+        font-weight: 600;
+    }
+    
+    .search-box {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .mentor-search-input {
+        flex: 1;
+        min-width: 300px;
+        padding: 12px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1em;
+        transition: border-color 0.3s;
+    }
+    
+    .mentor-search-input:focus {
+        outline: none;
+        border-color: #9b59b6;
+    }
+    
+    .search-button {
+        padding: 12px 30px;
+        background: #9b59b6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    
+    .search-button:hover {
+        background: #8e44ad;
+    }
+    
+    .search-results {
+        margin-top: 20px;
+        display: none;
+    }
+    
+    .mentor-result-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border-left: 4px solid #9b59b6;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+    
+    .mentor-result-card:hover {
+        transform: translateX(5px);
+        background: #f0f0f0;
+    }
+    
+    .mentor-result-name {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .mentor-result-details {
+        color: #7f8c8d;
+        margin-top: 5px;
+        font-size: 0.9em;
+    }
+    
+    /* Meeting Results Section - NEW */
+    .meeting-results-section {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+        display: none;
+    }
+    
+    .back-button {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #9b59b6;
+        cursor: pointer;
+        font-weight: 500;
+    }
+    
+    .back-button:hover {
+        text-decoration: underline;
+    }
+    
+    .mentor-header {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+    
+    .meeting-card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-left: 4px solid;
+    }
+    
+    .meeting-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    
+    .meeting-title {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .meeting-status {
+        padding: 3px 10px;
+        border-radius: 15px;
+        font-size: 0.85em;
+        color: white;
+    }
+    
+    .status-scheduled { background: #2ecc71; }
+    .status-completed { background: #3498db; }
+    .status-cancelled { background: #e74c3c; }
+    
+    .meeting-details {
+        margin: 15px 0;
+        color: #7f8c8d;
+    }
+    
+    .report-item {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        border-left: 3px solid #9b59b6;
+    }
+    
+    .report-title {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    
+    .report-summary {
+        color: #7f8c8d;
+        font-size: 0.95em;
+        margin: 5px 0;
+    }
+    
+    .view-link {
+        color: #9b59b6;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9em;
+    }
+    
+    .view-link:hover {
+        text-decoration: underline;
+    }
+    
+    /* Existing styles below */
+    .filters-section {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .filter-input {
+        padding: 8px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .filter-select {
+        padding: 8px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        min-width: 150px;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #9b59b6;
+    }
+    
+    .stat-label {
+        color: #7f8c8d;
+        margin-top: 5px;
+    }
+    
+    .reports-list {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .report-item {
+        padding: 20px;
+        border-bottom: 1px solid #ecf0f1;
+        transition: background 0.3s;
+    }
+    
+    .report-item:hover {
+        background: #f8f9fa;
+    }
+    
+    .report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    .report-title {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .report-badge {
+        padding: 3px 10px;
+        border-radius: 15px;
+        font-size: 0.85em;
+        font-weight: 500;
+    }
+    
+    .badge-draft { background: #f1c40f; color: #fff; }
+    .badge-submitted { background: #3498db; color: #fff; }
+    .badge-approved { background: #2ecc71; color: #fff; }
+    
+    .report-meta {
+        display: flex;
+        gap: 20px;
+        color: #7f8c8d;
+        font-size: 0.9em;
+        margin-bottom: 10px;
+    }
+    
+    .loading, .no-data {
+        text-align: center;
+        padding: 60px;
+        color: #7f8c8d;
+    }
+    
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+    }
+    
+    .page-btn {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        background: white;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .page-btn:hover {
+        background: #9b59b6;
+        color: white;
+        border-color: #9b59b6;
+    }
+    
+    .page-btn.active {
+        background: #9b59b6;
+        color: white;
+        border-color: #9b59b6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="reports-container">
+    <div class="page-header">
+        <h1>Meeting Reports Dashboard</h1>
+        <p>Admin view - All meeting reports & mentor search</p>
+    </div>
+    
+    <!-- NEW: Mentor Search Section -->
+    <div class="mentor-search-section">
+        <h3 class="search-title">🔍 Search Mentor by Name or ID</h3>
+        <div class="search-box">
+            <input type="text" class="mentor-search-input" id="mentor-search" 
+                   placeholder="Enter mentor name or ID (e.g., gayathri, john, MENT001)">
+            <button class="search-button" onclick="searchMentor()">Search Mentor</button>
+        </div>
+        <div id="mentor-results" class="search-results"></div>
+    </div>
+    
+    <!-- NEW: Mentor Meetings Results Section -->
+    <div id="meeting-results" class="meeting-results-section"></div>
+    
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" id="total-reports">0</div>
+            <div class="stat-label">Total Reports</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="pending-reports">0</div>
+            <div class="stat-label">Pending Review</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="approved-reports">0</div>
+            <div class="stat-label">Approved</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="unique-meetings">0</div>
+            <div class="stat-label">Meetings with Reports</div>
+        </div>
+    </div>
+    
+    <!-- Filters -->
+    <div class="filters-section">
+        <input type="text" class="filter-input" id="search-input" placeholder="Search by title, mentor, mentee...">
+        <select class="filter-select" id="status-filter">
+            <option value="all">All Status</option>
+            <option value="Draft">Draft</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Approved">Approved</option>
+        </select>
+        <select class="filter-select" id="type-filter">
+            <option value="all">All Types</option>
+            <option value="Progress Report">Progress Report</option>
+            <option value="Feedback">Feedback</option>
+            <option value="Summary">Summary</option>
+            <option value="Action Items">Action Items</option>
+            <option value="Other">Other</option>
+        </select>
+        <button class="search-button" onclick="applyFilters()">Apply Filters</button>
+    </div>
+    
+    <!-- Reports List -->
+    <div class="reports-list" id="reports-list">
+        <div class="loading">Loading reports...</div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    let allReports = [];
+    let filteredReports = [];
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    
+    // NEW: Search Mentor Function
+    function searchMentor() {
+        const searchTerm = document.getElementById('mentor-search').value.trim();
+        
+        if (!searchTerm) {
+            alert('Please enter a mentor name or ID');
+            return;
+        }
+        
+        document.getElementById('mentor-results').style.display = 'block';
+        document.getElementById('mentor-results').innerHTML = '<div class="loading">Searching mentors...</div>';
+        
+        frappe.call({
+            method: 'frappe.client.get_list',
+            args: {
+                doctype: 'Mentor',
+                filters: {
+                    'mentor_name': ['like', '%' + searchTerm + '%']
+                },
+                fields: ['name', 'mentor_name', 'email', 'expertise', 'experience_years']
+            },
+            callback: function(response) {
+                const mentors = response.message || [];
+                
+                if (mentors.length === 0) {
+                    document.getElementById('mentor-results').innerHTML = `
+                        <div class="no-data">No mentors found matching "${searchTerm}"</div>
+                    `;
+                    return;
+                }
+                
+                let html = '<div style="margin-top: 15px;">';
+                mentors.forEach(mentor => {
+                    html += `
+                        <div class="mentor-result-card" onclick="loadMentorMeetings('${mentor.name}', '${mentor.mentor_name}')">
+                            <div class="mentor-result-name">${mentor.mentor_name}</div>
+                            <div class="mentor-result-details">
+                                📧 ${mentor.email || 'No email'} | 
+                                🔧 ${mentor.expertise || 'No expertise'} | 
+                                ⏱️ ${mentor.experience_years || 0} years
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                document.getElementById('mentor-results').innerHTML = html;
+            },
+            error: function(err) {
+                console.error('Error searching mentors:', err);
+                document.getElementById('mentor-results').innerHTML = '<div class="error-message">Error searching mentors</div>';
+            }
+        });
+    }
+    
+    // NEW: Load Mentor Meetings
+    function loadMentorMeetings(mentorId, mentorName) {
+    document.getElementById('mentor-results').style.display = 'none';
+    document.getElementById('meeting-results').style.display = 'block';
+    document.getElementById('meeting-results').innerHTML = '<div class="loading">Loading meetings...</div>';
+
+    frappe.call({
+        method: 'mentoring_system.api.get_student_meetings',
+        args: {
+            mentor_name: mentorName   // ✅ send to backend
+        },
+        callback: function(response) {
+            let meetings = response.message || [];
+            displayMentorMeetings(meetings, mentorName);
+        },
+        error: function(err) {
+            console.error('Error loading meetings:', err);
+            document.getElementById('meeting-results').innerHTML =
+                '<div class="error-message">Error loading meetings</div>';
+        }
+    });
+}
+    
+    // NEW: Display Mentor Meetings
+   function displayMentorMeetings(meetings, mentorName) {
+    if (meetings.length === 0) {
+        document.getElementById('meeting-results').innerHTML = `
+            <div class="back-button" onclick="backToSearch()">← Back to Search</div>
+            <div class="no-data">No meetings found for ${mentorName}</div>
+        `;
+        return;
+    }
+
+    let html = `
+        <div class="back-button" onclick="backToSearch()">← Back to Search</div>
+        <div class="mentor-header">
+            <h2>${mentorName}</h2>
+            <p>Total Meetings: ${meetings.length}</p>
+        </div>
+    `;
+
+    meetings.forEach(m => {
+        html += `
+            <div class="meeting-card">
+                <div class="meeting-header">
+                    <span class="meeting-title">${m.meeting_name}</span>
+                    <span class="meeting-status ${getStatusClass(m.meeting_status)}">
+    ${m.meeting_status || 'Scheduled'}
+</span>
+                </div>
+                <div class="meeting-details">
+                    <p><strong>Student:</strong> ${m.student}</p>
+                    <p><strong>Date:</strong> ${m.date} at ${m.time}</p>
+                    <p><strong>Style:</strong> ${m.meeting_style}</p>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById('meeting-results').innerHTML = html;
+}
+    
+    // NEW: Load Reports for Mentor Meetings
+    function loadMentorMeetingReports(meetingId, containerId) {
+        frappe.call({
+            method: 'mentoring_system.api.get_meeting_reports',
+            args: { meeting_id: meetingId },
+            callback: function(response) {
+                const reports = response.message || [];
+                displayMentorReports(reports, containerId);
+            },
+            error: function(err) {
+                document.getElementById(containerId).innerHTML = '<div class="no-data">Error loading reports</div>';
+            }
+        });
+    }
+    
+    function getStatusClass(status) {
+    switch ((status || '').toLowerCase()) {
+        case 'completed':
+            return 'status-completed';
+        case 'cancelled':
+            return 'status-cancelled';
+        default:
+            return 'status-scheduled';
+    }
+}
+    // NEW: Display Reports for Mentor Meetings
+    function displayMentorReports(reports, containerId) {
+        if (reports.length === 0) {
+            document.getElementById(containerId).innerHTML = '<div class="no-data">No reports for this meeting</div>';
+            return;
+        }
+        
+        let html = '<h4 style="margin: 15px 0 10px; color: #2c3e50;">📋 Meeting Reports</h4>';
+        reports.forEach(report => {
+            html += `
+                <div class="report-item">
+                    <div class="report-title">${report.report_title || 'Untitled'}</div>
+                    <div class="report-summary">${report.summary || 'No summary'}</div>
+                    <a href="/meeting_report_detail.html?name=${report.name}" class="view-link">View Full Report →</a>
+                </div>
+            `;
+        });
+        
+        document.getElementById(containerId).innerHTML = html;
+    }
+    
+    // NEW: Back to Search
+    function backToSearch() {
+        document.getElementById('meeting-results').style.display = 'none';
+        document.getElementById('mentor-results').style.display = 'block';
+        document.getElementById('mentor-search').value = '';
+        document.getElementById('mentor-results').innerHTML = '';
+    }
+    
+    function getStatusColor(status) {
+        switch(status) {
+            case 'Scheduled': return '#2ecc71';
+            case 'Completed': return '#3498db';
+            case 'Cancelled': return '#e74c3c';
+            default: return '#95a5a6';
+        }
+    }
+    
+    // Load all reports (existing function)
+   function loadReports() {
+    frappe.call({
+        method: 'mentoring_system.api.get_student_meetings',
+        callback: function(response) {
+            let data = response.message || [];
+
+            // 🔥 Convert student + meetings → flat report list
+            allReports = [];
+
+            data.forEach(student => {
+                (student.meetings || []).forEach(m => {
+                    allReports.push({
+                        report_title: m.meeting_name,
+                        mentor_name: m.mentor_psycho_name,
+                        mentee_name: student.student,
+                        report_date: m.date,
+                        report_type: m.meeting_style,
+                        status: 'Scheduled',   // since no status field
+                        name: student.student + '-' + m.date
+                    });
+                });
+            });
+
+            applyFilters();
+        },
+        error: function(err) {
+            console.error('Error loading reports:', err);
+            document.getElementById('reports-list').innerHTML =
+                '<div class="error-message">Error loading reports</div>';
+        }
+    });
+}
+    
+    function applyFilters() {
+    const searchTerm = document.getElementById('search-input').value.toLowerCase();
+    const statusFilter = document.getElementById('status-filter').value;
+    const typeFilter = document.getElementById('type-filter').value;
+    
+    filteredReports = allReports.filter(report => {
+        // Check if report has required fields
+        if (!report) return false;
+        
+        let matchesSearch = true;
+        let matchesStatus = true;
+        let matchesType = true;
+        
+        if (searchTerm) {
+            matchesSearch = (report.report_title?.toLowerCase().includes(searchTerm) ||
+                           report.mentor_name?.toLowerCase().includes(searchTerm) ||
+                           report.mentee_name?.toLowerCase().includes(searchTerm) ||
+                           report.submitter_name?.toLowerCase().includes(searchTerm));
+        }
+        
+        if (statusFilter !== 'all') {
+            matchesStatus = report.status === statusFilter;
+        }
+        
+        if (typeFilter !== 'all') {
+            matchesType = report.report_type === typeFilter;
+        }
+        
+        return matchesSearch && matchesStatus && matchesType;
+    });
+    
+    updateStats();
+    currentPage = 1;
+    renderReports();
+    renderPagination();
+    
+    // Debug log
+    console.log('Filtered reports:', filteredReports.length, 'Total reports:', allReports.length);
+    console.log('Status filter:', statusFilter);
+    console.log('First report status:', allReports[0]?.status);
+}
+    
+    function updateStats() {
+        document.getElementById('total-reports').textContent = allReports.length;
+        document.getElementById('pending-reports').textContent = allReports.filter(r => r.status === 'Submitted').length;
+        document.getElementById('approved-reports').textContent = allReports.filter(r => r.status === 'Approved').length;
+        
+        const uniqueMeetings = new Set(allReports.map(r => r.parent)).size;
+        document.getElementById('unique-meetings').textContent = uniqueMeetings;
+    }
+    
+    function renderReports() {
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = start + itemsPerPage;
+        const pageReports = filteredReports.slice(start, end);
+        
+        if (pageReports.length === 0) {
+            document.getElementById('reports-list').innerHTML = '<div class="no-data">No reports found</div>';
+            return;
+        }
+        
+        let html = '';
+        pageReports.forEach(report => {
+            const statusClass = report.status === 'Draft' ? 'badge-draft' :
+                               report.status === 'Submitted' ? 'badge-submitted' : 'badge-approved';
+            
+            html += `
+                <div class="report-item">
+                    <div class="report-header">
+                        <span class="report-title">${report.report_title || 'Untitled Report'}</span>
+                        <span class="report-badge ${statusClass}">${report.status || 'Draft'}</span>
+                    </div>
+                    <div class="report-meta">
+                        <span>📅 ${report.report_date || 'No date'}</span>
+                        <span>👤 ${report.submitter_name || report.submitted_by || 'Unknown'}</span>
+                        <span>📋 ${report.report_type || 'Summary'}</span>
+                    </div>
+                    <div class="report-meta">
+                        <span>👨‍🏫 Mentor: ${report.mentor_name || 'Unknown'}</span>
+                        <span>👨‍🎓 Mentee: ${report.mentee_name || 'Unknown'}</span>
+                    </div>
+                    <a href="/meeting_report_detail.html?name=${report.name}" style="color: #9b59b6; text-decoration: none;">View Details →</a>
+                </div>
+            `;
+        });
+        
+        document.getElementById('reports-list').innerHTML = html;
+    }
+    
+    function renderPagination() {
+        const totalPages = Math.ceil(filteredReports.length / itemsPerPage);
+        if (totalPages <= 1) {
+            document.getElementById('pagination').innerHTML = '';
+            return;
+        }
+        
+        let html = '';
+        for (let i = 1; i <= totalPages; i++) {
+            html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+        }
+        document.getElementById('pagination').innerHTML = html;
+    }
+    
+    function goToPage(page) {
+        currentPage = page;
+        renderReports();
+    }
+    
+    // Event listeners
+    document.getElementById('search-input').addEventListener('input', function() {
+        currentPage = 1;
+        applyFilters();
+    });
+    
+    document.getElementById('status-filter').addEventListener('change', function() {
+        currentPage = 1;
+        applyFilters();
+    });
+    
+    document.getElementById('type-filter').addEventListener('change', function() {
+        currentPage = 1;
+        applyFilters();
+    });
+    
+    // Allow Enter key in mentor search
+    document.getElementById('mentor-search').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchMentor();
+        }
+    });
+    
+    // Load reports on page load
+    document.addEventListener('DOMContentLoaded', loadReports);
+</script>
+{% endblock %}
