@@ -7,6 +7,17 @@
 
 
 <style>
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+}
+.icon-btn:hover {
+    color: #667eea;
+    transform: scale(1.1);
+}
 /* Remove Frappe page width limits */
 .container,
 .page-container,
@@ -35,7 +46,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
@@ -66,12 +78,24 @@
             <i class="ph ph-bell"></i>
             <span class="badge">3</span>
         </button>
+        
+         <!-- Login/Logout -->
+<button class="icon-btn" id="authBtn" onclick="handleAuthClick()">
+    <i class="fa-solid fa-right-from-bracket"></i>
+</button>
+
+<script>
+function handleAuthClick() {
+    window.location.href = "/login";
+}
+</script>
+
 
         <div class="user-profile">
             <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff&rounded=true"
                 alt="Admin Profile">
             <div class="user-info">
-                <span class="user-name">Admin User</span>
+                <span class="user-name">Student User</span>
                 <span class="user-role">Administrator</span>
             </div>
         </div>

@@ -10,7 +10,15 @@
   "email",
   "phone",
   "department",
-  "message"
+  "message",
+  "mentors_section",
+  "linked_user",
+  "expertise",
+  "experience_years",
+  "bio_section",
+  "bio",
+  "student_name",
+  "password"
  ],
  "fields": [
   {
@@ -44,12 +52,54 @@
    "fieldname": "phone",
    "fieldtype": "Data",
    "label": "Phone"
+  },
+  {
+   "fieldname": "mentors_section",
+   "fieldtype": "Data",
+   "label": "Mentor Details"
+  },
+  {
+   "fieldname": "linked_user",
+   "fieldtype": "Link",
+   "label": "Linked User",
+   "options": "User"
+  },
+  {
+   "fieldname": "expertise",
+   "fieldtype": "Data",
+   "label": "Area of Expertise"
+  },
+  {
+   "fieldname": "experience_years",
+   "fieldtype": "Int",
+   "label": "Years of Experience"
+  },
+  {
+   "fieldname": "bio_section",
+   "fieldtype": "Data",
+   "label": "Bio"
+  },
+  {
+   "fieldname": "bio",
+   "fieldtype": "Text Editor",
+   "label": "Bio / About"
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Table",
+   "label": "Student_name",
+   "options": "Mentor_student_name"
+  },
+  {
+   "fieldname": "password",
+   "fieldtype": "Data",
+   "label": "password"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-03-13 02:38:53.272979",
+ "modified": "2026-03-23 12:59:39.058742",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "Mentor",

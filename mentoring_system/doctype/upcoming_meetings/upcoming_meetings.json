@@ -9,7 +9,8 @@
   "time",
   "meeting_name",
   "meeting_style",
-  "mentor_psycho_name"
+  "mentor_psycho_name",
+  "meeting_status"
  ],
  "fields": [
   {
@@ -35,15 +36,22 @@
   },
   {
    "fieldname": "mentor_psycho_name",
-   "fieldtype": "Data",
-   "label": "mentor_psycho_name"
+   "fieldtype": "Select",
+   "label": "mentor_psycho_name",
+   "options": "mentor\npsycho"
+  },
+  {
+   "fieldname": "meeting_status",
+   "fieldtype": "Select",
+   "label": "meeting_status",
+   "options": "Completed\nScheduled\nCancelled"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-03-10 03:05:40.979095",
+ "modified": "2026-03-25 03:20:27.208147",
  "modified_by": "Administrator",
  "module": "Mentoring System",
  "name": "upcoming_meetings",
