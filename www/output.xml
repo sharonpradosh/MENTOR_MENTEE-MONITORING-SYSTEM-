@@ -1,116 +1,288 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.12.3 on linux)" generated="2026-03-25T11:50:18.124923" rpa="false" schemaversion="5">
-<suite id="s1" name="Integration" source="/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/integration.robot">
-<kw name="Open The Browser" type="SETUP">
-<msg time="2026-03-25T11:50:18.285971" level="FAIL">User keyword cannot be empty.</msg>
-<status status="FAIL" start="2026-03-25T11:50:18.285808" elapsed="0.000246">User keyword cannot be empty.</status>
-</kw>
-<test id="s1-t1" name="Student Login" line="43">
-<msg time="2026-03-25T11:50:18.293331" level="INFO">Starting Browser process /home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/robot_env/lib/python3.12/site-packages/Browser/wrapper/index.js using at 127.0.0.1:57965</msg>
-<status status="FAIL" start="2026-03-25T11:50:18.286178" elapsed="0.000407">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t2" name="Login User" line="44">
-<status status="FAIL" start="2026-03-25T11:50:18.943644" elapsed="0.003129">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t3" name="Page Should Contain" line="45">
-<status status="FAIL" start="2026-03-25T11:50:18.958624" elapsed="0.004590">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t4" name="Mentor Login" line="47">
-<status status="FAIL" start="2026-03-25T11:50:18.994168" elapsed="0.005277">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t5" name="Login User" line="48">
-<status status="FAIL" start="2026-03-25T11:50:19.007271" elapsed="0.003121">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t6" name="Page Should Contain" line="49">
-<status status="FAIL" start="2026-03-25T11:50:19.018882" elapsed="0.004117">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t7" name="Psychologist Login" line="51">
-<status status="FAIL" start="2026-03-25T11:50:19.029113" elapsed="0.012240">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t8" name="Login User" line="52">
-<status status="FAIL" start="2026-03-25T11:50:19.049624" elapsed="0.003488">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t9" name="Page Should Contain" line="53">
-<status status="FAIL" start="2026-03-25T11:50:19.059058" elapsed="0.002985">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t10" name="Admin Login" line="55">
-<status status="FAIL" start="2026-03-25T11:50:19.070688" elapsed="0.004789">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t11" name="Login User" line="56">
-<status status="FAIL" start="2026-03-25T11:50:19.086221" elapsed="0.003603">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t12" name="Page Should Contain" line="57">
-<status status="FAIL" start="2026-03-25T11:50:19.096414" elapsed="0.003442">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t13" name="Invalid Login" line="59">
-<status status="FAIL" start="2026-03-25T11:50:19.105751" elapsed="0.002830">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t14" name="Login User" line="60">
-<status status="FAIL" start="2026-03-25T11:50:19.117406" elapsed="0.004668">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t15" name="Page Should Contain" line="61">
-<status status="FAIL" start="2026-03-25T11:50:19.128278" elapsed="0.004624">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t16" name="Wrong Password" line="63">
-<status status="FAIL" start="2026-03-25T11:50:19.140048" elapsed="0.003040">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t17" name="Login User" line="64">
-<status status="FAIL" start="2026-03-25T11:50:19.151789" elapsed="0.004424">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<test id="s1-t18" name="Page Should Contain" line="65">
-<status status="FAIL" start="2026-03-25T11:50:19.163038" elapsed="0.004241">Parent suite setup failed:
-User keyword cannot be empty.</status>
-</test>
-<kw name="Close Browser" owner="Browser" type="TEARDOWN">
-<msg time="2026-03-25T11:50:19.179720" level="INFO">No browser open, doing nothing</msg>
+<robot generator="Robot 7.4.2 (Python 3.12.3 on linux)" generated="2026-03-21T22:43:07.799615" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/test.robot">
+<test id="s1-t1" name="Open Student List Page" line="8">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-03-21T22:43:07.897671" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/browser/traces/temp/0d6590e1-a60a-4344-bd62-aa7725f0371b"}</msg>
+<msg time="2026-03-21T22:43:07.902344" level="INFO">Starting Browser process /home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/robot-env/lib/python3.12/site-packages/Browser/wrapper/index.js using at 127.0.0.1:44161</msg>
+<msg time="2026-03-21T22:43:08.514402" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/browser/traces/temp/0d6590e1-a60a-4344-bd62-aa7725f0371b"}</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
 <tag>BrowserControl</tag>
 <tag>Setter</tag>
-<doc>Closes the current browser.</doc>
-<status status="PASS" start="2026-03-25T11:50:19.174800" elapsed="0.005316"/>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-03-21T22:43:07.896392" elapsed="0.618171"/>
 </kw>
-<status status="FAIL" start="2026-03-25T11:50:18.126275" elapsed="1.054255">Suite setup failed:
-User keyword cannot be empty.</status>
+<kw name="New Context" owner="Browser">
+<msg time="2026-03-21T22:43:08.515763" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-03-21T22:43:08.558926" level="INFO">Successfully created context. </msg>
+<msg time="2026-03-21T22:43:08.559047" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-03-21T22:43:08.514819" elapsed="0.044330"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-03-21T22:43:09.003823" level="INFO">Successfully initialized new page object and opened url: http://localhost:8000/studentlist</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-03-21T22:43:08.559455" elapsed="0.444644"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-03-21T22:43:09.057294" level="INFO">Waited for Element with selector css=.student-card &gt;&gt; nth=0 at state visible</msg>
+<arg>css=.student-card &gt;&gt; nth=0</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-03-21T22:43:09.004523" elapsed="0.053038"/>
+</kw>
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2026-03-21T22:43:09.440052" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-1.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2026-03-21T22:43:09.057919" elapsed="0.382349"/>
+</kw>
+<msg time="2026-03-21T22:43:09.467512" level="INFO">Switching context to context=f69c72dc-686b-4f38-ba97-4dc973681375 in CURRENT</msg>
+<msg time="2026-03-21T22:43:09.474934" level="INFO">Successfully changed active context: context=f69c72dc-686b-4f38-ba97-4dc973681375</msg>
+<msg time="2026-03-21T22:43:09.538539" level="INFO">Successfully closed Context</msg>
+<status status="PASS" start="2026-03-21T22:43:07.895158" elapsed="1.545411"/>
+</test>
+<test id="s1-t2" name="Open Student Profile" line="16">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-03-21T22:43:09.545348" level="INFO">Switching browser to browser=7e89f0ae-8f64-4767-8ea3-51d97dc7cba0</msg>
+<msg time="2026-03-21T22:43:09.550633" level="INFO">Successfully changed active browser: browser=7e89f0ae-8f64-4767-8ea3-51d97dc7cba0</msg>
+<msg time="2026-03-21T22:43:09.551074" level="INFO">Reusing existing browser with id: browser=7e89f0ae-8f64-4767-8ea3-51d97dc7cba0</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-03-21T22:43:09.544135" elapsed="0.007205"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-03-21T22:43:09.555550" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-03-21T22:43:09.626425" level="INFO">Successfully created context. </msg>
+<msg time="2026-03-21T22:43:09.626505" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-03-21T22:43:09.552060" elapsed="0.074504"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-03-21T22:43:10.209191" level="INFO">Successfully initialized new page object and opened url: http://localhost:8000/studentlist</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-03-21T22:43:09.626758" elapsed="0.582719"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-03-21T22:43:10.266843" level="INFO">Waited for Element with selector css=.student-card &gt;&gt; nth=0 at state visible</msg>
+<arg>css=.student-card &gt;&gt; nth=0</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-03-21T22:43:10.210133" elapsed="0.056932"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-03-21T22:43:10.268515" level="INFO">Clicks the element 'css=.student-card &gt;&gt; nth=0'.</msg>
+<arg>css=.student-card &gt;&gt; nth=0</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-03-21T22:43:10.268067" elapsed="0.209389"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-03-21T22:43:11.345425" level="INFO">Waited for Element with selector css=.profile-name at state visible</msg>
+<arg>css=.profile-name</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-03-21T22:43:10.477995" elapsed="0.867645"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-03-21T22:43:11.417816" level="INFO">Text: 'erhjk'</msg>
+<arg>css=.profile-name</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-03-21T22:43:11.352234" elapsed="0.065669"/>
+</kw>
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2026-03-21T22:43:11.560693" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-2.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-2.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2026-03-21T22:43:11.418298" elapsed="0.142973"/>
+</kw>
+<msg time="2026-03-21T22:43:11.584683" level="INFO">Switching context to context=145655e8-b4c6-45b1-998e-f02190c51091 in CURRENT</msg>
+<msg time="2026-03-21T22:43:11.597506" level="INFO">Successfully changed active context: context=145655e8-b4c6-45b1-998e-f02190c51091</msg>
+<msg time="2026-03-21T22:43:11.624512" level="INFO">Successfully closed Context</msg>
+<status status="PASS" start="2026-03-21T22:43:09.539304" elapsed="2.022303"/>
+</test>
+<test id="s1-t3" name="Add New Student" line="30">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-03-21T22:43:11.629374" level="INFO">Switching browser to browser=7e89f0ae-8f64-4767-8ea3-51d97dc7cba0</msg>
+<msg time="2026-03-21T22:43:11.631548" level="INFO">Successfully changed active browser: browser=7e89f0ae-8f64-4767-8ea3-51d97dc7cba0</msg>
+<msg time="2026-03-21T22:43:11.631686" level="INFO">Reusing existing browser with id: browser=7e89f0ae-8f64-4767-8ea3-51d97dc7cba0</msg>
+<arg>chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-03-21T22:43:11.628394" elapsed="0.003357"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-03-21T22:43:11.633469" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}</msg>
+<msg time="2026-03-21T22:43:11.644490" level="INFO">Successfully created context. </msg>
+<msg time="2026-03-21T22:43:11.644564" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 720}}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-03-21T22:43:11.632050" elapsed="0.012570"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-03-21T22:43:12.291269" level="INFO">Successfully initialized new page object and opened url: http://localhost:8000/studentlist</msg>
+<arg>${URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-03-21T22:43:11.644812" elapsed="0.646744"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-03-21T22:43:12.294468" level="INFO">Clicks the element 'text=+ Add Student'.</msg>
+<arg>text=+ Add Student</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-03-21T22:43:12.293523" elapsed="0.134555"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-03-21T22:43:12.440548" level="INFO">Waited for Element with selector id=student_name at state visible</msg>
+<arg>id=student_name</arg>
+<arg>visible</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-03-21T22:43:12.428464" elapsed="0.012300"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-03-21T22:43:12.441802" level="INFO">Fills the text 'Test Student' in the given field.</msg>
+<arg>id=student_name</arg>
+<arg>Test Student</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-03-21T22:43:12.441058" elapsed="0.030876"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-03-21T22:43:12.472755" level="INFO">Fills the text 'test@test.com' in the given field.</msg>
+<arg>id=email</arg>
+<arg>test@test.com</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-03-21T22:43:12.472250" elapsed="0.031934"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-03-21T22:43:12.504917" level="INFO">Fills the text 'Computer Science' in the given field.</msg>
+<arg>id=department</arg>
+<arg>Computer Science</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-03-21T22:43:12.504446" elapsed="0.023053"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-03-21T22:43:12.529082" level="INFO">Fills the text '3' in the given field.</msg>
+<arg>id=semester</arg>
+<arg>3</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-03-21T22:43:12.528184" elapsed="0.018902"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-03-21T22:43:12.547670" level="INFO">Clicks the element 'css=button[type="submit"]'.</msg>
+<arg>css=button[type="submit"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-03-21T22:43:12.547304" elapsed="0.100320"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-21T22:43:14.649266" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-21T22:43:12.648132" elapsed="2.001394"/>
+</kw>
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2026-03-21T22:43:14.740465" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-3.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-3.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2026-03-21T22:43:14.650043" elapsed="0.090638"/>
+</kw>
+<msg time="2026-03-21T22:43:14.755053" level="INFO">Switching context to context=33eb5d50-617a-416f-8652-d9bae87aadbf in CURRENT</msg>
+<msg time="2026-03-21T22:43:14.759733" level="INFO">Successfully changed active context: context=33eb5d50-617a-416f-8652-d9bae87aadbf</msg>
+<msg time="2026-03-21T22:43:14.771447" level="INFO">Successfully closed Context</msg>
+<status status="PASS" start="2026-03-21T22:43:11.625127" elapsed="3.115891"/>
+</test>
+<status status="PASS" start="2026-03-21T22:43:07.800235" elapsed="6.972206"/>
 </suite>
 <statistics>
 <total>
-<stat pass="0" fail="18" skip="0">All Tests</stat>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
 </tag>
 <suite>
-<stat name="Integration" id="s1" pass="0" fail="18" skip="0">Integration</stat>
+<stat name="Test" id="s1" pass="3" fail="0" skip="0">Test</stat>
 </suite>
 </statistics>
 <errors>
-<msg time="2026-03-25T11:50:18.122016" level="ERROR">Error in file '/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/integration.robot' on line 36: Creating keyword 'Go To Login Page' failed: Keyword with same name defined multiple times.</msg>
-<msg time="2026-03-25T11:50:18.122166" level="ERROR">Error in file '/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/integration.robot' on line 38: Creating keyword 'Fill Text' failed: Keyword with same name defined multiple times.</msg>
-<msg time="2026-03-25T11:50:18.122283" level="ERROR">Error in file '/home/aleesha/frappe-bench/apps/mentoring_system/mentoring_system/www/integration.robot' on line 40: Creating keyword 'Sleep' failed: Keyword with same name defined multiple times.</msg>
-<msg time="2026-03-25T11:50:19.007362" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.018989" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.049717" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.059127" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.086314" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.096549" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.117740" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.128382" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.151895" level="WARN">Multiple tests with name 'Login User' executed in suite 'Integration'.</msg>
-<msg time="2026-03-25T11:50:19.163123" level="WARN">Multiple tests with name 'Page Should Contain' executed in suite 'Integration'.</msg>
 </errors>
 </robot>

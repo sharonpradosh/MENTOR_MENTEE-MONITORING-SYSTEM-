@@ -1,6 +1,6 @@
 {% extends "templates/web.html" %}
 
-{% block page_content %}
+{% block page_content %}s
 <link rel="stylesheet" href="/studentlist.css">
 {% set students = frappe.get_all("Student",
     fields=["name","student_name","email","department","semester"]
